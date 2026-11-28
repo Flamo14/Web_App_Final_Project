@@ -1,0 +1,179 @@
+{% extends "tours/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="subpage-hero">
+  <div class="container reveal-on-scroll is-visible">
+    <span class="season-pill">✦ Verified Traveler Stories</span>
+    <h1>Traveler Reviews ({{ total_reviews_count }})</h1>
+    <p>
+      Average Rating: <strong>{{ average_rating }} / 5.0 ★</strong> from guests who experienced our 7-day Oslo-to-Reine journey.
+    </p>
+  </div>
+  <div class="brush-divider-bottom" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path fill="rgba(9, 23, 39, 0.45)" d="M0,78 C180,32 360,104 580,68 C800,32 1040,98 1260,62 L1440,80 L1440,110 L0,110 Z"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="subpage-section">
+  <div class="container">
+    <!-- Star Filter Bar -->
+    <div class="reviews-filter-bar reveal-on-scroll is-visible">
+      <span class="filter-label">Filter by Rating:</span>
+      <a href="{% url 'tours:reviews' %}" class="filter-pill {% if not selected_rating %}active{% endif %} nav-transition-link">
+        All ({{ total_reviews_count }})
+      </a>
+      <a href="{% url 'tours:reviews' %}?rating=5" class="filter-pill {% if selected_rating == '5' %}active{% endif %} nav-transition-link">
+        ★★★★★ (5 Stars)
+      </a>
+      <a href="{% url 'tours:reviews' %}?rating=4" class="filter-pill {% if selected_rating == '4' %}active{% endif %} nav-transition-link">
+        ★★★★☆ (4 Stars)
+      </a>
+      <a href="{% url 'tours:reviews' %}?rating=3" class="filter-pill {% if selected_rating == '3' %}active{% endif %} nav-transition-link">
+        ★★★☆☆ (3 Stars)
+      </a>
+    </div>
+
+    <div class="two-col-grid reveal-on-scroll is-visible">
+      <!-- LEFT COLUMN: REVIEWS LIST -->
+      <div class="reviews-cards-stack">
+        {% for r in reviews %}
+          <article class="content-card review-item-card">
+            <div class="review-item-header">
+              <div class="review-author-avatar">
+                {{ r.author_name|slice:":1"|upper }}
+              </div>
+              <div class="review-author-meta">
+                <strong>{{ r.author_name }}</strong>
+                <span>📍 {{ r.country }} &bull; Traveled in {{ r.travel_month }}</span>
+              </div>
+              <div class="review-stars-badge" aria-label="{{ r.rating }} out of 5 stars">
+                {% for i in "12345" %}
+                  {% if forloop.counter <= r.rating %}★{% else %}☆{% endif %}
+                {% endfor %}
+                <span class="rating-num">({{ r.rating }}/5)</span>
+              </div>
+            </div>
+            <h3 class="review-item-title">{{ r.title }}</h3>
+            <p class="review-item-comment">“{{ r.comment }}”</p>
+          </article>
+        {% empty %}
+          <div class="content-card">
+            <p>No reviews match the selected star filter. <a href="{% url 'tours:reviews' %}">Show all reviews</a>.</p>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- RIGHT COLUMN: SUBMIT A NEW REVIEW FORM -->
+      <aside class="content-card review-form-card">
+        <span class="section-eyebrow">Share Your Story</span>
+        <h2 class="card-heading">Leave a Review</h2>
+        <p class="review-form-intro">
+          Did you travel with us through the Norwegian fjords and Lofoten Islands? Share your experience below!
+        </p>
+
+        {% if form.errors %}
+          <div class="form-alert-error" role="alert">
+            <ul>
+              {% for field in form %}
+                {% for error in field.errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'tours:reviews' %}" novalidate>
+          {% csrf_token %}
+
+          <!-- Interactive jQuery 5-Star Picker -->
+          <div class="form-group">
+            <label for="id_rating">Your Overall Rating</label>
+            <div class="star-picker-row" role="radiogroup" aria-label="Choose Star Rating">
+              {% for i in "12345" %}
+                <button
+                  type="button"
+                  class="star-picker-btn is-filled"
+                  data-value="{{ forloop.counter }}"
+                  aria-label="Rate {{ forloop.counter }} stars"
+                >★</button>
+              {% endfor %}
+            </div>
+            <input type="hidden" name="rating" id="id_rating" value="{{ form.rating.value|default:5 }}">
+          </div>
+
+          <div class="form-group">
+            <label for="id_author_name">Your Name</label>
+            <input
+              type="text"
+              name="author_name"
+              id="id_author_name"
+              class="form-control"
+              placeholder="e.g. Freja Lind"
+              value="{{ form.author_name.value|default:'' }}"
+              required
+            >
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="id_country">Country</label>
+              <input
+                type="text"
+                name="country"
+                id="id_country"
+                class="form-control"
+                placeholder="e.g. United Kingdom"
+                value="{{ form.country.value|default:'United Kingdom' }}"
+                required
+              >
+            </div>
+            <div class="form-group">
+              <label for="id_travel_month">Travel Month</label>
+              <select name="travel_month" id="id_travel_month" class="form-control">
+                <option value="May 2026">May 2026</option>
+                <option value="June 2026" selected>June 2026</option>
+                <option value="July 2026">July 2026</option>
+                <option value="August 2026">August 2026</option>
+                <option value="Summer 2025">Summer 2025</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="id_title">Review Headline</label>
+            <input
+              type="text"
+              name="title"
+              id="id_title"
+              class="form-control"
+              placeholder="e.g. Magical Midnight Sun in Reine"
+              value="{{ form.title.value|default:'' }}"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="id_comment">Your Experience</label>
+            <textarea
+              name="comment"
+              id="id_comment"
+              rows="4"
+              class="form-control"
+              placeholder="Tell future travelers about your favorite fjord cruise, viewpoint, or hotel..."
+              required
+            >{{ form.comment.value|default:'' }}</textarea>
+          </div>
+
+          <button type="submit" class="btn-primary-gold btn-full-width">
+            Publish Review ✦
+          </button>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

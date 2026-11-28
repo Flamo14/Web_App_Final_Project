@@ -1,0 +1,239 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title|default:"7 Days in Norway — Nordic Fjord Odyssey" }}</title>
+  <meta name="description" content="A curated 7-day spring-summer odyssey through Norway's emerald fjords, Oslo, Flåm Railway, Bergen, Geirangerfjord, Trollstigen, and the Lofoten Islands under the Midnight Sun.">
+  <meta name="keywords" content="Norway travel agency, 7 days in Norway tour, Geirangerfjord cruise, Lofoten Midnight Sun, Flåm Railway, Bergen Bryggen, Nordic Fjord Odyssey">
+  <meta property="og:title" content="{{ page_title|default:'7 Days in Norway — The Land of Midnight Sun & Emerald Fjords' }}">
+  <meta property="og:description" content="Book your 7-day curated journey across Norway from Oslo to Reine in the Lofoten Islands.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Cormorant Garamond / Playfair Display for Editorial Headings + Plus Jakarta Sans for UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS for Interactive Norway Route Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <!-- Main Project Stylesheet -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=5.0">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+  <!-- Schema.org JSON-LD Structured Data for SEO Optimization (TouristTrip & TravelAgency) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    "name": "7 Days in Norway: The Land of Midnight Sun & Emerald Fjords",
+    "description": "A curated 7-day spring-summer odyssey through Norway's dramatic peaks, cascading waterfalls, and Nordic coastal charm from Oslo to Reine in the Lofoten Islands.",
+    "touristType": ["Cultural Tourism", "Fjord Cruise", "Nature & Scenic Photography"],
+    "provider": {
+      "@type": "TravelAgency",
+      "name": "Trouvaille Norway — Nordic Fjord Odyssey",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Aker Brygge Waterfront",
+        "addressLocality": "Oslo",
+        "addressCountry": "NO"
+      },
+      "telephone": "+47 21 98 76 54"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "2450.00",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="page-fade-ready">
+  <!-- WCAG 2.1 AA Accessibility Skip Navigation Link -->
+  <a href="#pageContent" class="skip-to-content">Skip to main content</a>
+
+  <!-- FIXED CINEMATIC FJORD DAWN BACKGROUND (Sticky Viewport Backdrop Across Whole Site) -->
+  <div class="cinematic-site-backdrop" aria-hidden="true">
+    <img
+      src="{% static 'images/fjord_mist_dawn.png' %}?v=5.0"
+      alt=""
+      class="cinematic-backdrop-img"
+    >
+    <div class="cinematic-backdrop-gradient"></div>
+  </div>
+
+  <!-- Hidden SVG Filters & Brush/Cloud Clip Paths for Organic Image Edges -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Turbulence displacement filter for organic watercolor/cloud brush edges -->
+      <filter id="brush-edge-filter" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="12" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Soft cloud/brush organic polygon clip-path A (odd days) -->
+      <clipPath id="cloud-brush-clip-a" clipPathUnits="objectBoundingBox">
+        <path d="M0.06,0.04 C0.18,0.01 0.34,0.03 0.52,0.01 C0.71,-0.01 0.88,0.02 0.95,0.07 C0.99,0.16 0.97,0.34 0.99,0.52 C1.01,0.70 0.98,0.86 0.93,0.94 C0.84,0.99 0.66,0.97 0.48,0.99 C0.29,1.01 0.14,0.98 0.06,0.93 C0.01,0.83 0.03,0.65 0.01,0.47 C-0.01,0.28 0.02,0.12 0.06,0.04 Z" />
+      </clipPath>
+
+      <!-- Soft cloud/brush organic polygon clip-path B (even days) -->
+      <clipPath id="cloud-brush-clip-b" clipPathUnits="objectBoundingBox">
+        <path d="M0.04,0.08 C0.15,0.02 0.35,-0.01 0.54,0.02 C0.73,0.04 0.89,0.01 0.96,0.06 C1.00,0.18 0.98,0.36 0.99,0.55 C1.00,0.73 0.97,0.89 0.91,0.96 C0.80,1.00 0.62,0.98 0.44,0.99 C0.26,1.00 0.11,0.97 0.04,0.91 C0.00,0.79 0.02,0.61 0.01,0.42 C0.00,0.24 0.01,0.13 0.04,0.08 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-container">
+      <a href="{% url 'tours:home' %}" class="brand-logo nav-transition-link" aria-label="Nordic Fjord Odyssey Home">
+        <span class="brand-mark">✦</span>
+        <div class="brand-text">
+          <span class="brand-title">Trouvaille Norway</span>
+          <span class="brand-subtitle">Nordic Fjord Odyssey</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li>
+            <a href="{% url 'tours:home' %}" class="nav-link nav-transition-link {% if active_nav == 'home' %}active{% endif %}">
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'tours:reservation' %}" class="nav-link nav-transition-link {% if active_nav == 'reservation' %}active{% endif %}">
+              Reservation
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'tours:about' %}" class="nav-link nav-transition-link {% if active_nav == 'about' %}active{% endif %}">
+              About Us
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'tours:reviews' %}" class="nav-link nav-transition-link {% if active_nav == 'reviews' %}active{% endif %}">
+              Reviews
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-auth-actions">
+          {% if user.is_authenticated %}
+            <a href="{% url 'tours:my_bookings' %}" class="btn-nav-outline nav-transition-link {% if active_nav == 'my_bookings' %}active{% endif %}">
+              My Bookings
+            </a>
+            <a href="{% url 'tours:logout' %}" class="btn-nav-ghost">
+              Sign Out ({{ user.first_name|default:user.username }})
+            </a>
+          {% else %}
+            <a href="{% url 'tours:auth' %}" class="btn-nav-outline nav-transition-link">
+              Sign In / Register
+            </a>
+          {% endif %}
+          <a href="{% url 'tours:reservation' %}" class="btn-nav-cta nav-transition-link">
+            Book Tour
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast / Flash Messages -->
+  {% if messages %}
+    <div class="flash-messages-container" role="status" aria-live="polite">
+      {% for message in messages %}
+        <div class="flash-message flash-{{ message.tags|default:'info' }}">
+          <span class="flash-text">{{ message }}</span>
+          <button type="button" class="flash-close" aria-label="Dismiss notification">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Main Page Content Wrapper -->
+  <main id="pageContent" class="page-content-wrapper">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Artistic Multi-Layer Mountain & Fjord Wave Divider Before Footer -->
+  <div class="section-divider-footer" aria-hidden="true">
+    <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+      <path class="divider-layer-back" d="M0,96 L140,42 L290,88 L460,24 L640,82 L820,18 L1010,76 L1190,32 L1340,78 L1440,48 L1440,150 L0,150 Z"></path>
+      <path class="divider-layer-mid" d="M0,112 C220,64 410,134 660,86 C910,38 1140,118 1440,74 L1440,150 L0,150 Z"></path>
+      <path class="divider-layer-front" d="M0,128 C320,98 620,148 960,114 C1180,92 1320,122 1440,108 L1440,150 L0,150 Z"></path>
+    </svg>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col-brand">
+          <div class="brand-logo footer-brand">
+            <span class="brand-mark">✦</span>
+            <div class="brand-text">
+              <span class="brand-title">Trouvaille Norway</span>
+              <span class="brand-subtitle">The Land of Midnight Sun &amp; Emerald Fjords</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            A curated 7-day spring–summer odyssey across Norway’s dramatic peaks, UNESCO fjords, scenic railways, and Arctic islands.
+          </p>
+          <div class="footer-contact-badges">
+            <span>📍 Aker Brygge Waterfront, Oslo, Norway</span>
+            <span>📞 +47 21 98 76 54</span>
+            <span>✉️ concierge@nordicfjordodyssey.no</span>
+          </div>
+        </div>
+
+        <div class="footer-col-links">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="{% url 'tours:home' %}" class="nav-transition-link">7-Day Itinerary (Home)</a></li>
+            <li><a href="{% url 'tours:reservation' %}" class="nav-transition-link">Dates &amp; Reservation</a></li>
+            <li><a href="{% url 'tours:about' %}" class="nav-transition-link">About Our Agency</a></li>
+            <li><a href="{% url 'tours:reviews' %}" class="nav-transition-link">Traveler Reviews</a></li>
+            {% if user.is_authenticated %}
+              <li><a href="{% url 'tours:my_bookings' %}" class="nav-transition-link">My Confirmed Bookings &amp; PDF</a></li>
+            {% else %}
+              <li><a href="{% url 'tours:auth' %}" class="nav-transition-link">Traveler Sign In / Register</a></li>
+            {% endif %}
+          </ul>
+        </div>
+
+        <div class="footer-col-newsletter">
+          <h4>Subscribe To Our Nordic Dispatch</h4>
+          <p>Receive seasonal Midnight Sun photography tips, packing guides, and early departure alerts.</p>
+          <form id="newsletterForm" class="newsletter-form" novalidate>
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address..." required aria-label="Email for newsletter">
+            <button type="submit" class="btn-newsletter">Subscribe ✦</button>
+          </form>
+          <p id="newsletterFeedback" class="newsletter-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Trouvaille Norway — Nordic Fjord Odyssey. Crafted with Django, PostgreSQL &amp; jQuery.</p>
+        <div class="footer-bottom-links">
+          <a href="#siteHeader" class="scroll-top-btn" id="scrollTopBtn">Back to Top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Local jQuery 3.7.1 + Leaflet JS + Custom Dynamic Effects Script -->
+  <script src="{% static 'js/jquery.min.js' %}"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="{% static 'js/main.js' %}?v=3.0"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,95 @@
+{% extends "tours/base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- SUBPAGE HERO BANNER -->
+<section class="subpage-hero">
+  <div class="container reveal-on-scroll is-visible">
+    <span class="season-pill">✦ Our Nordic Story &amp; Philosophy</span>
+    <h1>About Trouvaille Norway</h1>
+    <p>
+      Crafting intimate, slow-travel odysseys across Norway’s UNESCO fjords, alpine passes, and Arctic islands since 2018.
+    </p>
+  </div>
+  <div class="brush-divider-bottom" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path fill="rgba(9, 23, 39, 0.45)" d="M0,78 C180,32 360,104 580,68 C800,32 1040,98 1260,62 L1440,80 L1440,110 L0,110 Z"></path>
+    </svg>
+  </div>
+</section>
+
+<!-- MAIN ABOUT STORY + DOUBLE EXPOSURE ARTWORK (Gemini_Generated_Image_eaoluqeaoluqeaol.jpeg) -->
+<section class="subpage-section">
+  <div class="container">
+    <div class="about-story-grid reveal-on-scroll">
+      <div class="about-image-col">
+        <div class="day-image-interactive-box brush-mask-odd about-double-exposure-box">
+          <img
+            src="{% static 'images/about_double_exposure.jpeg' %}"
+            alt="Double exposure silhouette of a traveler overlooking Norwegian fjords and winding mountain roads"
+            class="about-double-exposure-img"
+          >
+          <div class="day-photo-cloud-vignette"></div>
+        </div>
+      </div>
+
+      <div class="about-text-col content-card">
+        <span class="section-eyebrow">Our Mission Is Inspiration</span>
+        <h2 class="section-heading">Where Raw Nordic Nature Meets Effortless Comfort</h2>
+        <p class="about-paragraph">
+          Forget rushed coach tours and crowded tourist traps. At <strong>Trouvaille Norway — Nordic Fjord Odyssey</strong>, we believe that experiencing Norway should feel like stepping inside a living Nordic painting.
+        </p>
+        <p class="about-paragraph">
+          Our flagship 7-day expedition was born from years of exploring Norway’s western fjords and northern archipelagos during the magical late-spring and summer window (May – August) — when snowmelt turns mountain cliffs into thundering silver ribbons and the Arctic sun never dips below the horizon.
+        </p>
+
+        <div class="about-stats-row">
+          <div class="about-stat-item">
+            <strong class="stat-num">7</strong>
+            <span class="stat-label">Curated Days</span>
+          </div>
+          <div class="about-stat-item">
+            <strong class="stat-num">16</strong>
+            <span class="stat-label">Max Group Size</span>
+          </div>
+          <div class="about-stat-item">
+            <strong class="stat-num">100%</strong>
+            <span class="stat-label">Electric Fjord Vessels</span>
+          </div>
+        </div>
+
+        <div class="about-cta-row">
+          <a href="{% url 'tours:home' %}#itinerarySection" class="btn-read-more nav-transition-link">
+            Explore the 7-Day Route
+          </a>
+          <a href="{% url 'tours:reservation' %}" class="btn-primary-gold nav-transition-link">
+            Reserve Your 2026 Seat →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHY CHOOSE THIS JOURNEY? (3 PILLARS FROM tour.md) -->
+    <div class="pillars-section reveal-on-scroll">
+      <div class="highlights-intro">
+        <span class="section-eyebrow">The Trouvaille Difference</span>
+        <h2 class="section-heading">Why Choose This Journey?</h2>
+        <p class="section-lead">
+          Every detail of our 7-day Oslo-to-Reine itinerary is engineered so you can immerse yourself purely in the landscape.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        {% for pillar in pillars %}
+          <article class="pillar-card">
+            <div class="pillar-number">0{{ forloop.counter }}</div>
+            <span class="pillar-subtitle">{{ pillar.subtitle }}</span>
+            <h3 class="pillar-title">{{ pillar.title }}</h3>
+            <p class="pillar-desc">{{ pillar.description }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

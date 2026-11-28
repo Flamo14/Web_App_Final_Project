@@ -1,0 +1,350 @@
+{% extends "tours/base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- 1. CINEMATIC HERO SECTION WITH ADAPTED "НОРВЕЖСКИЙ ФЬОРД В ТУМАННОМ РАССВЕТЕ" MAIN IMAGE -->
+<section class="hero-section" id="heroSection">
+  <div class="hero-bg-wrapper" id="heroParallaxBg">
+    <img
+      src="{% static 'images/fjord_mist_dawn.png' %}?v=5.0"
+      alt="Norwegian Fjord at Misty Dawn — The Land of Midnight Sun & Emerald Fjords"
+      class="hero-bg-image"
+    >
+    <div class="hero-mist-overlay"></div>
+    <!-- Floating animated morning mist layer over the fjord water -->
+    <div class="hero-Atmospheric-fog" aria-hidden="true"></div>
+  </div>
+
+  <!-- Editorial Hero Composition Positioned in the Valley Between the Fjord Peaks -->
+  <div class="hero-editorial-container container reveal-on-scroll is-visible">
+    <div class="hero-badge-row">
+      <span class="season-pill">✦ 7 Curated Days • May – August</span>
+      <span class="season-pill">Oslo • Flåm • Bergen • Geiranger • Lofoten</span>
+    </div>
+    <h1 class="hero-cinematic-title" data-text="NORWAY">NORWAY</h1>
+    <p class="hero-cinematic-subtitle">
+      The Land of Midnight Sun &amp; Emerald Fjords
+    </p>
+    <p class="hero-cinematic-desc">
+      A curated spring–summer odyssey through dramatic peaks, cascading snowmelt waterfalls, and Nordic coastal charm.
+    </p>
+
+    <div class="hero-cta-group">
+      <a href="#itinerarySection" class="btn-primary-gold smooth-scroll-link">
+        Explore 7-Day Program ↓
+      </a>
+      <a href="{% url 'tours:reservation' %}" class="btn-secondary-nordic nav-transition-link">
+        Reserve Your Dates (€2,450) →
+      </a>
+    </div>
+  </div>
+
+  <!-- Translucent Mist / Wave Brush Divider -->
+  <div class="brush-divider-bottom" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="rgba(12, 29, 48, 0.38)" d="M0,68 C140,110 280,28 430,64 C580,100 710,24 880,62 C1040,96 1200,32 1350,68 L1440,48 L1440,120 L0,120 Z"></path>
+      <path fill="rgba(9, 23, 39, 0.62)" d="M0,90 C105,62 195,112 325,82 C445,54 555,108 695,78 C835,48 955,106 1105,80 C1235,54 1345,98 1440,76 L1440,120 L0,120 Z"></path>
+    </svg>
+  </div>
+</section>
+
+<!-- 2. NORDIC HIGHLIGHTS BAR (FROSTED GLASS CARDS OVER STICKY FJORD BACKDROP) -->
+<section class="highlights-strip">
+  <div class="container">
+    <div class="highlights-intro reveal-on-scroll">
+      <span class="section-eyebrow">A Getaway For Seekers of Wonder</span>
+      <h2 class="section-heading on-dark-heading">Long Golden Days, Roaring Waterfalls &amp; Endless Arctic Light</h2>
+      <p class="section-lead on-dark-lead">
+        Scroll down through our sticky fjord landscape and click on any day’s photograph to dynamically reveal the full morning, afternoon, and evening itinerary.
+      </p>
+    </div>
+
+    <div class="highlights-icons-grid reveal-on-scroll">
+      <div class="highlight-icon-card">
+        <div class="highlight-icon-circle">🚂</div>
+        <h3>SCENIC RAILWAYS</h3>
+        <p>Steep canyon ascent aboard the legendary Flåmsbana past roaring waterfalls.</p>
+      </div>
+      <div class="highlight-icon-card">
+        <div class="highlight-icon-circle">⛴️</div>
+        <h3>UNESCO FJORDS</h3>
+        <p>Silent electric cruises through Nærøyfjord &amp; Geirangerfjord’s Seven Sisters.</p>
+      </div>
+      <div class="highlight-icon-card">
+        <div class="highlight-icon-circle">🏔️</div>
+        <h3>ALPINE PASSES</h3>
+        <p>Eleven hairpin bends of Trollstigen &amp; panoramic Reinebringen summit views.</p>
+      </div>
+      <div class="highlight-icon-card">
+        <div class="highlight-icon-circle">🌌</div>
+        <h3>ARCTIC LIGHT</h3>
+        <p>Endless golden twilight above the Arctic Circle in Henningsvær &amp; Reine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 7-DAY INTERACTIVE TOUR TIMELINE (GLOWING BLUE LINE + STICKY IMAGE + FROSTED GLASS CARDS) -->
+<section class="itinerary-section" id="itinerarySection">
+  <div class="container">
+    <div class="timeline-header reveal-on-scroll">
+      <span class="section-eyebrow">Interactive 7-Day Route • Click Any Photo to Expand</span>
+      <h2 class="section-heading on-dark-heading">Day-by-Day Curated Program</h2>
+      <div class="timeline-controls">
+        <button type="button" class="btn-timeline-control" id="expandAllDaysBtn">
+          + Expand All 7 Days
+        </button>
+        <button type="button" class="btn-timeline-control" id="collapseAllDaysBtn">
+          − Collapse All Days
+        </button>
+      </div>
+    </div>
+
+    <div class="timeline-wrapper" id="timelineWrapper">
+      <!-- Expressive Central Glowing Blue Route Line -->
+      <div class="timeline-track" aria-hidden="true">
+        <div class="timeline-track-fill" id="timelineTrackFill"></div>
+      </div>
+
+      {% for day in tour_days %}
+        <article
+          class="day-card {% if forloop.counter|divisibleby:2 %}day-card-reverse{% endif %} reveal-on-scroll"
+          id="day-card-{{ day.day_number }}"
+          data-day="{{ day.day_number }}"
+        >
+          <!-- Glowing Circular Day Marker -->
+          <div class="day-node-badge" title="Day {{ day.day_number }}">
+            <span class="day-node-label">DAY</span>
+            <span class="day-node-num">{{ day.day_number }}</span>
+          </div>
+
+          <!-- Sticky Image Column: Stays Fixed While Adjacent Content & Details Scroll -->
+          <div class="day-image-col sticky-scroll-element">
+            <div
+              class="day-image-interactive-box {% if forloop.counter|divisibleby:2 %}brush-mask-even{% else %}brush-mask-odd{% endif %}"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              aria-controls="day-details-{{ day.day_number }}"
+              data-target="#day-details-{{ day.day_number }}"
+              data-day="{{ day.day_number }}"
+            >
+              <img
+                src="{% static day.image_filename %}"
+                alt="Day {{ day.day_number }} — {{ day.title }}"
+                class="day-photo"
+                loading="lazy"
+              >
+              <div class="day-photo-cloud-vignette"></div>
+
+              <div class="day-photo-prompt">
+                <span class="prompt-icon">✦</span>
+                <span class="prompt-text">Click Image to Reveal Full Day</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frosted Glass Content Card ('The Atmosphere') -->
+          <div class="day-content-col frosted-glass-card">
+            <div class="day-meta-bar">
+              <span class="day-location-pill">📍 {{ day.location }}</span>
+              {% if day.weather %}
+                <span class="weather-badge" data-weather-day="{{ day.day_number }}" title="Live Norwegian Weather via Open-Meteo API">
+                  <span class="weather-icon">{{ day.weather.icon }}</span>
+                  <strong>{{ day.weather.temp_c }}°C</strong>
+                  <span class="weather-cond">• {{ day.weather.condition }}</span>
+                </span>
+              {% endif %}
+            </div>
+
+            <h3 class="day-title">
+              <span class="day-title-prefix">Day {{ day.day_number }}:</span> {{ day.title }}
+            </h3>
+
+            <!-- Initial Visible Minimal Description: The Atmosphere -->
+            <div class="day-atmosphere-box">
+              <h4 class="atmosphere-label">The Atmosphere</h4>
+              <p class="atmosphere-text">{{ day.atmosphere_text }}</p>
+            </div>
+
+            <!-- Action Trigger Button (Synchronized with Image Click) -->
+            <div class="day-trigger-row">
+              <button
+                type="button"
+                class="btn-read-more day-toggle-btn"
+                data-target="#day-details-{{ day.day_number }}"
+                data-day="{{ day.day_number }}"
+                aria-expanded="false"
+                aria-controls="day-details-{{ day.day_number }}"
+              >
+                <span class="btn-toggle-text">Explore Full Day {{ day.day_number }} Experience</span>
+                <span class="btn-toggle-arrow">↓</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- FULL-WIDTH HORIZONTAL EXPANDABLE EXPERIENCE DRAWER (FROSTED GLASS) -->
+          <div class="day-experience-panel" id="day-details-{{ day.day_number }}" style="display: none;">
+            <div class="experience-panel-inner frosted-glass-card">
+              <div class="experience-panel-header">
+                <div>
+                  <span class="experience-eyebrow">Day {{ day.day_number }} Detailed Program • {{ day.location }}</span>
+                  <h4 class="experience-heading">Your Curated Experience</h4>
+                </div>
+                <span class="coordinates-tag">
+                  🧭 GPS: {{ day.latitude }}° N, {{ day.longitude }}° E
+                </span>
+              </div>
+
+              <!-- Horizontal Multi-Column Grid for Morning / Afternoon / Evening -->
+              <div class="experience-horizontal-grid">
+                {% if day.morning_text %}
+                  <div class="exp-slot">
+                    <div class="exp-slot-header">
+                      <span class="exp-slot-icon">🌅</span>
+                      <span class="exp-time-badge">{{ day.morning_label }}</span>
+                    </div>
+                    <p>{{ day.morning_text }}</p>
+                  </div>
+                {% endif %}
+
+                {% if day.afternoon_text %}
+                  <div class="exp-slot">
+                    <div class="exp-slot-header">
+                      <span class="exp-slot-icon">⛴️</span>
+                      <span class="exp-time-badge">{{ day.afternoon_label }}</span>
+                    </div>
+                    <p>{{ day.afternoon_text }}</p>
+                  </div>
+                {% endif %}
+
+                {% if day.evening_text %}
+                  <div class="exp-slot">
+                    <div class="exp-slot-header">
+                      <span class="exp-slot-icon">🌌</span>
+                      <span class="exp-time-badge">{{ day.evening_label }}</span>
+                    </div>
+                    <p>{{ day.evening_text }}</p>
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="experience-panel-footer">
+                <span class="experience-footer-note">All transfers, scenic tickets, and guided experiences for Day {{ day.day_number }} are included.</span>
+                <a href="{% url 'tours:reservation' %}" class="btn-inline-book nav-transition-link">
+                  Reserve This 7-Day Tour →
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        {% if forloop.counter == 3 %}
+          <!-- Mid-Itinerary Cloud & Mountain Silhouette Section Divider -->
+          <div class="mid-itinerary-divider reveal-on-scroll" aria-hidden="true">
+            <svg viewBox="0 0 1200 70" preserveAspectRatio="none">
+              <path d="M0,35 Q150,5 300,35 T600,35 T900,35 T1200,35" fill="none" stroke="rgba(125, 211, 252, 0.55)" stroke-width="2" stroke-dasharray="6,6" />
+            </svg>
+            <span class="divider-caption">⛰️ Crossing into Western Fjord &amp; Alpine Norway ⛰️</span>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Wavy Fjord Brush Divider Before Map Section -->
+<div class="section-wave-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+    <path fill="rgba(7, 19, 34, 0.72)" d="M0,42 C240,98 480,4 720,48 C960,92 1200,18 1440,56 L1440,100 L0,100 Z"></path>
+  </svg>
+</div>
+
+<!-- 4. RIGHT AFTER DAY 7: WATERCOLOR FJORD & ROUTE MAP SECTION -->
+<section class="route-map-section" id="routeMapSection">
+  <div class="container">
+    <div class="route-map-header reveal-on-scroll">
+      <span class="section-eyebrow light-eyebrow">Complete 7-Stop Expedition Map</span>
+      <h2 class="section-heading light-heading">From Oslo’s Fjord Promenade to the Arctic Edge of Reine</h2>
+      <p class="section-lead light-lead">
+        7 iconic destinations connected seamlessly by scenic mountain rail, silent electric fjord vessels, and Arctic flights.
+      </p>
+    </div>
+
+    <!-- Illustrated Watercolor Fjord & Route Map Showcase -->
+    <div class="illustrated-map-showcase reveal-on-scroll">
+      <div class="illustrated-map-frame">
+        <img
+          src="{% static 'images/route_map_overview.jpeg' %}"
+          alt="Illustrated Map of all 7 Tour Stops in Norway from Oslo to Reine"
+          class="illustrated-map-img"
+        >
+      </div>
+    </div>
+
+    <!-- Interactive Live Map + Clickable 7 Stops Pills -->
+    <div class="interactive-map-grid reveal-on-scroll">
+      <div class="map-stops-sidebar">
+        <h3>Interactive Norway Route</h3>
+        <p class="map-sidebar-hint">Select any stop below to fly across the map:</p>
+        <ul class="map-stops-list" id="mapStopsList">
+          {% for day in tour_days %}
+            <li>
+              <button
+                type="button"
+                class="map-stop-btn {% if forloop.first %}active{% endif %}"
+                data-day="{{ day.day_number }}"
+                data-lat="{{ day.latitude }}"
+                data-lng="{{ day.longitude }}"
+                data-title="Day {{ day.day_number }}: {{ day.title }}"
+                data-location="{{ day.location }}"
+              >
+                <span class="stop-num">{{ day.day_number }}</span>
+                <div class="stop-info">
+                  <strong>{{ day.location }}</strong>
+                  <small>{{ day.title }}</small>
+                </div>
+              </button>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="leaflet-map-box">
+        <div id="norwayLeafletMap" class="norway-leaflet-canvas" aria-label="Interactive Map of 7-Day Norway Tour"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. AVAILABLE DEPARTURE DATES QUICK-RESERVE SECTION -->
+<section class="home-departures-section">
+  <div class="container">
+    <div class="departures-header reveal-on-scroll">
+      <span class="section-eyebrow">2026 Spring &amp; Summer Departures</span>
+      <h2 class="section-heading on-dark-heading">Choose Your 7-Day Departure Window</h2>
+      <p class="section-lead on-dark-lead">
+        Standard all-inclusive rate: <strong>€2,450 per traveler</strong> (live currency conversion in EUR, NOK &amp; USD available on the Reservation page).
+      </p>
+    </div>
+
+    <div class="departures-cards-grid reveal-on-scroll">
+      {% for slot in date_slots %}
+        <div class="departure-slot-card frosted-glass-card">
+          <div class="slot-season-badge">{{ slot.season_label }}</div>
+          <h3 class="slot-dates">{{ slot.date_range_display }}</h3>
+          <div class="slot-details-row">
+            <span class="slot-price">€{{ slot.price_eur }} <small>/ person</small></span>
+            <span class="slot-seats {% if slot.available_seats <= 8 %}seats-low{% endif %}">
+              {{ slot.available_seats }} of {{ slot.max_guests }} seats left
+            </span>
+          </div>
+          <a href="{% url 'tours:reservation' %}?slot={{ slot.pk }}" class="btn-slot-reserve nav-transition-link">
+            Select These Dates →
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

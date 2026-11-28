@@ -1,0 +1,219 @@
+{% extends "tours/base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- SUBPAGE HERO BANNER -->
+<section class="subpage-hero">
+  <div class="container reveal-on-scroll is-visible">
+    <span class="season-pill">✦ May – August 2026 Departures</span>
+    <h1>Reserve Your 7-Day Norway Odyssey</h1>
+    <p>
+      Select your preferred departure dates, number of travelers, and currency below. Your price updates live via European Central Bank exchange rates.
+    </p>
+  </div>
+  <div class="brush-divider-bottom" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path fill="rgba(9, 23, 39, 0.45)" d="M0,78 C180,32 360,104 580,68 C800,32 1040,98 1260,62 L1440,80 L1440,110 L0,110 Z"></path>
+    </svg>
+  </div>
+</section>
+
+<!-- RESERVATION FORM + LIVE JQUERY PRICE CALCULATOR -->
+<section class="subpage-section">
+  <div class="container">
+    {% if form.errors %}
+      <div class="form-alert-error reveal-on-scroll is-visible" role="alert">
+        <strong>Please check your reservation details:</strong>
+        <ul>
+          {% for field in form %}
+            {% for error in field.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+          {% for error in form.non_field_errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <div class="two-col-grid reveal-on-scroll is-visible">
+      <!-- LEFT COLUMN: INTERACTIVE BOOKING FORM -->
+      <div class="content-card">
+        <span class="section-eyebrow">Step 1 • Configure Your Journey</span>
+        <h2 class="card-heading">Select Dates, Guests &amp; Currency</h2>
+
+        <form method="post" action="{% url 'tours:reservation' %}" id="reservationBookingForm" novalidate>
+          {% csrf_token %}
+
+          <!-- 1. Departure Date Slot Selection -->
+          <div class="form-group">
+            <label for="id_date_slot">1. Choose Your 7-Day Departure Window (May – August 2026)</label>
+            <select name="date_slot" id="id_date_slot" class="form-control" required>
+              {% for slot in date_slots %}
+                <option
+                  value="{{ slot.pk }}"
+                  {% if form.date_slot.value|stringformat:"s" == slot.pk|stringformat:"s" %}selected{% endif %}
+                >
+                  {{ slot.date_range_display }} — {{ slot.season_label }} (€{{ slot.price_eur }} • {{ slot.available_seats }} seats left)
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- 2. Number of Guests with +/- Interactive Stepper -->
+          <div class="form-group">
+            <label for="id_guests_count">2. Number of Travelers (Standard Rate: €2,450 / person)</label>
+            <div class="guest-stepper-row">
+              <button type="button" class="guest-step-btn" data-step="-1" aria-label="Decrease guests">−</button>
+              <input
+                type="number"
+                name="guests_count"
+                id="id_guests_count"
+                class="form-control guest-number-input"
+                min="1"
+                max="12"
+                value="{{ form.guests_count.value|default:2 }}"
+                required
+              >
+              <button type="button" class="guest-step-btn" data-step="1" aria-label="Increase guests">+</button>
+            </div>
+          </div>
+
+          <!-- 3. Currency Selector (Live ECB API Conversion: EUR / NOK / USD) -->
+          <div class="form-group">
+            <label for="id_currency">3. Display &amp; Billing Currency (Live Exchange Rate API)</label>
+            <div class="currency-pills" role="group" aria-label="Select Currency">
+              <button type="button" class="currency-pill-btn {% if form.currency.value == 'EUR' or not form.currency.value %}active{% endif %}" data-currency="EUR">
+                EUR (€) — Euro
+              </button>
+              <button type="button" class="currency-pill-btn {% if form.currency.value == 'NOK' %}active{% endif %}" data-currency="NOK">
+                NOK (kr) — Norwegian Krone
+              </button>
+              <button type="button" class="currency-pill-btn {% if form.currency.value == 'USD' %}active{% endif %}" data-currency="USD">
+                USD ($) — US Dollar
+              </button>
+            </div>
+            <select name="currency" id="id_currency" class="sr-only-select" aria-hidden="true" tabindex="-1">
+              <option value="EUR" {% if form.currency.value == 'EUR' or not form.currency.value %}selected{% endif %}>EUR</option>
+              <option value="NOK" {% if form.currency.value == 'NOK' %}selected{% endif %}>NOK</option>
+              <option value="USD" {% if form.currency.value == 'USD' %}selected{% endif %}>USD</option>
+            </select>
+          </div>
+
+          <hr class="form-divider">
+
+          <!-- 4. Traveler Details -->
+          <span class="section-eyebrow">Step 2 • Lead Traveler Details</span>
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="id_full_name">Full Name</label>
+              <input
+                type="text"
+                name="full_name"
+                id="id_full_name"
+                class="form-control"
+                placeholder="e.g. Astrid Solberg"
+                value="{{ form.full_name.value|default:'' }}"
+              >
+            </div>
+            <div class="form-group">
+              <label for="id_email">Email Address</label>
+              <input
+                type="email"
+                name="email"
+                id="id_email"
+                class="form-control"
+                placeholder="astrid@example.com"
+                value="{{ form.email.value|default:'' }}"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="id_phone">Phone / WhatsApp Number (for 24/7 Concierge updates)</label>
+            <input
+              type="text"
+              name="phone"
+              id="id_phone"
+              class="form-control"
+              placeholder="+47 900 12 345"
+              value="{{ form.phone.value|default:'' }}"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="id_special_requests">Special Requests (Dietary preferences, kayak vs. Reinebringen hike on Day 7)</label>
+            <textarea
+              name="special_requests"
+              id="id_special_requests"
+              rows="3"
+              class="form-control"
+              placeholder="Tell us about any dietary preferences or special celebrations..."
+            >{{ form.special_requests.value|default:'' }}</textarea>
+          </div>
+
+          <!-- Submit Action -->
+          <div class="form-submit-box">
+            {% if user.is_authenticated %}
+              <button type="submit" class="btn-primary-gold btn-full-width">
+                Confirm Reservation &amp; Generate PDF Voucher ✦
+              </button>
+              <p class="form-helper-note">
+                Signed in as <strong>{{ user.first_name|default:user.username }}</strong>. Your reservation will be saved immediately in PostgreSQL.
+              </p>
+            {% else %}
+              <button type="submit" class="btn-primary-gold btn-full-width">
+                Continue to Sign In / Register &amp; Complete Booking →
+              </button>
+              <p class="form-helper-note">
+                🔒 Not signed in yet? Don’t worry — your selected dates, guest count, and currency are automatically saved in your session while you register or log in.
+              </p>
+            {% endif %}
+          </div>
+        </form>
+      </div>
+
+      <!-- RIGHT COLUMN: LIVE JQUERY PRICE SUMMARY & INCLUSIONS CARD -->
+      <aside class="price-calculator-card">
+        <span class="season-pill">✦ Live Price Summary</span>
+        <h3 class="calc-card-title">7 Days in Norway: Midnight Sun &amp; Emerald Fjords</h3>
+        <p class="calc-route-path">Oslo → Flåm → Bergen → Geirangerfjord → Trollstigen &amp; Ålesund → Lofoten → Reine</p>
+
+        <div class="calc-meta-list">
+          <div class="calc-meta-item">
+            <span>Selected Departure:</span>
+            <strong id="calcSelectedDates">20.05.2026 – 27.05.2026</strong>
+          </div>
+          <div class="calc-meta-item">
+            <span>Travelers:</span>
+            <strong id="calcSelectedGuests">2 Travelers</strong>
+          </div>
+          <div class="calc-meta-item">
+            <span>Rate per Person:</span>
+            <strong id="calcPerGuestPrice">€2,450.00 / guest</strong>
+          </div>
+        </div>
+
+        <div class="calc-total-box">
+          <span class="calc-total-label">Total All-Inclusive Price</span>
+          <div class="calc-price-big" id="calcTotalPrice">€4,900.00 EUR</div>
+          <span class="calc-eur-sub" id="calcBaseEurNote">Base EUR total: €4,900.00</span>
+        </div>
+
+        <div class="calc-inclusions">
+          <h4>What’s Included in Your Package:</h4>
+          <ul>
+            <li>✓ 6 Nights in handpicked boutique fjord hotels &amp; authentic Lofoten rorbuer</li>
+            <li>✓ Scenic Flåm Railway (Flåmsbana) &amp; Fløibanen funicular tickets</li>
+            <li>✓ Silent electric cruises on Nærøyfjord &amp; Geirangerfjord</li>
+            <li>✓ Domestic flight from Ålesund/Bergen north above the Arctic Circle</li>
+            <li>✓ Daily Nordic breakfast &amp; curated harbor/rorbu welcome &amp; farewell dinners</li>
+            <li>✓ Instant downloadable PDF Travel Voucher &amp; 7-Day Itinerary</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "tours/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="subpage-hero">
+  <div class="container reveal-on-scroll is-visible">
+    <span class="season-pill">✦ Personal Traveler Dashboard</span>
+    <h1>My Norway Reservations</h1>
+    <p>
+      View your confirmed departures and download your official PDF itinerary vouchers at any time.
+    </p>
+  </div>
+  <div class="brush-divider-bottom" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path fill="rgba(9, 23, 39, 0.45)" d="M0,78 C180,32 360,104 580,68 C800,32 1040,98 1260,62 L1440,80 L1440,110 L0,110 Z"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="subpage-section">
+  <div class="container">
+    <div class="my-bookings-list reveal-on-scroll is-visible">
+      {% for b in bookings %}
+        <article class="content-card my-booking-card">
+          <div class="my-booking-header">
+            <div>
+              <span class="status-badge-confirmed">✓ {{ b.status }}</span>
+              <h2>{{ b.booking_reference }} — {{ b.date_slot.date_range_display }}</h2>
+              <p class="text-muted">{{ b.date_slot.season_label }} &bull; Booked on {{ b.created_at|date:"d M Y, H:i" }}</p>
+            </div>
+            <div class="my-booking-price">
+              <strong>{{ b.total_price_converted }} {{ b.currency }}</strong>
+              <small>{{ b.guests_count }} Traveler(s) &bull; Base €{{ b.total_price_eur }}</small>
+            </div>
+          </div>
+
+          <div class="my-booking-actions">
+            <a href="{% url 'tours:booking_confirmation' b.booking_reference %}" class="btn-read-more nav-transition-link">
+              View Trip Details
+            </a>
+            <a href="{% url 'tours:download_booking_pdf' b.booking_reference %}" class="btn-primary-gold">
+              ⬇ Download PDF Voucher
+            </a>
+          </div>
+        </article>
+      {% empty %}
+        <div class="content-card empty-state-card">
+          <h2>You have no confirmed bookings yet</h2>
+          <p>Choose your preferred May – August departure dates to reserve your 7-day Norway odyssey.</p>
+          <a href="{% url 'tours:reservation' %}" class="btn-primary-gold nav-transition-link">
+            Explore Dates &amp; Reserve Now →
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

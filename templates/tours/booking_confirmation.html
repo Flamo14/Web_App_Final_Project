@@ -1,0 +1,110 @@
+{% extends "tours/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="subpage-hero">
+  <div class="container reveal-on-scroll is-visible">
+    <span class="season-pill">✦ Official Reservation Confirmed</span>
+    <h1>Your Norway Odyssey Is Booked!</h1>
+    <p>
+      Booking Reference: <strong>{{ booking.booking_reference }}</strong> &bull; Saved in PostgreSQL for {{ booking.full_name }}
+    </p>
+  </div>
+  <div class="brush-divider-bottom" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path fill="rgba(9, 23, 39, 0.45)" d="M0,78 C180,32 360,104 580,68 C800,32 1040,98 1260,62 L1440,80 L1440,110 L0,110 Z"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="subpage-section">
+  <div class="container">
+    <div class="confirmation-card content-card reveal-on-scroll is-visible">
+      <div class="confirmation-top-bar">
+        <div>
+          <span class="status-badge-confirmed">✓ STATUS: {{ booking.status }}</span>
+          <h2 class="card-heading">7 Days in Norway: The Land of Midnight Sun &amp; Emerald Fjords</h2>
+        </div>
+        <a
+          href="{% url 'tours:download_booking_pdf' booking.booking_reference %}"
+          class="btn-primary-gold btn-pdf-download"
+        >
+          ⬇ Download Official PDF Itinerary &amp; Voucher
+        </a>
+      </div>
+
+      <!-- Reservation Details Grid -->
+      <div class="booking-details-grid">
+        <div class="booking-detail-item">
+          <span class="detail-label">Booking Reference</span>
+          <strong class="detail-value ref-code">{{ booking.booking_reference }}</strong>
+        </div>
+        <div class="booking-detail-item">
+          <span class="detail-label">Lead Traveler</span>
+          <strong class="detail-value">{{ booking.full_name }}</strong>
+        </div>
+        <div class="booking-detail-item">
+          <span class="detail-label">Departure &amp; Return Dates</span>
+          <strong class="detail-value">{{ booking.date_slot.date_range_display }}</strong>
+          <small>{{ booking.date_slot.season_label }}</small>
+        </div>
+        <div class="booking-detail-item">
+          <span class="detail-label">Number of Guests</span>
+          <strong class="detail-value">{{ booking.guests_count }} Traveler(s)</strong>
+        </div>
+        <div class="booking-detail-item">
+          <span class="detail-label">Contact Email &amp; Phone</span>
+          <strong class="detail-value">{{ booking.email }}</strong>
+          <small>{{ booking.phone|default:"Standard Concierge Contact" }}</small>
+        </div>
+        <div class="booking-detail-item highlight-price-box">
+          <span class="detail-label">Total Confirmed Price</span>
+          <strong class="detail-value">
+            {% if booking.currency == 'NOK' %}
+              {{ booking.total_price_converted }} kr (NOK)
+            {% else %}
+              {{ currency_symbol }}{{ booking.total_price_converted }} {{ booking.currency }}
+            {% endif %}
+          </strong>
+          <small>Base EUR Equivalent: €{{ booking.total_price_eur }}</small>
+        </div>
+      </div>
+
+      {% if booking.special_requests %}
+        <div class="special-requests-summary">
+          <strong>Special Requests Recorded:</strong> {{ booking.special_requests }}
+        </div>
+      {% endif %}
+
+      <!-- 7-Day Itinerary Summary Preview Inside Confirmation Page -->
+      <div class="confirmation-itinerary-preview">
+        <h3>Your 7-Day Program Included in the PDF Voucher</h3>
+        <div class="mini-days-grid">
+          {% for day in tour_days %}
+            <div class="mini-day-item">
+              <span class="mini-day-badge">Day {{ day.day_number }}</span>
+              <strong>{{ day.location }}</strong>
+              <p>{{ day.title }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="confirmation-actions-footer">
+        <a
+          href="{% url 'tours:download_booking_pdf' booking.booking_reference %}"
+          class="btn-primary-gold"
+        >
+          ⬇ Download PDF Travel Voucher ({{ booking.booking_reference }}.pdf)
+        </a>
+        <a href="{% url 'tours:my_bookings' %}" class="btn-read-more nav-transition-link">
+          View All My Bookings
+        </a>
+        <a href="{% url 'tours:home' %}" class="btn-read-more nav-transition-link">
+          Return to Home Page
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

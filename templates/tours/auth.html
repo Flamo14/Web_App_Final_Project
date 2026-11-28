@@ -1,0 +1,205 @@
+{% extends "tours/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="subpage-hero">
+  <div class="container reveal-on-scroll is-visible">
+    <span class="season-pill">✦ Traveler Account &amp; Session Management</span>
+    <h1>Sign In or Create Your Traveler Account</h1>
+    <p>
+      Access your saved Norway tour reservations, manage your trip preferences, and download official PDF travel vouchers.
+    </p>
+  </div>
+  <div class="brush-divider-bottom" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path fill="rgba(9, 23, 39, 0.45)" d="M0,78 C180,32 360,104 580,68 C800,32 1040,98 1260,62 L1440,80 L1440,110 L0,110 Z"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="subpage-section">
+  <div class="container">
+    <!-- SAVED PENDING BOOKING IN SESSION BANNER -->
+    {% if pending_booking %}
+      <div class="pending-session-banner reveal-on-scroll is-visible">
+        <div class="pending-banner-icon">✦</div>
+        <div class="pending-banner-body">
+          <h3>Saved Tour Selection in Your Session</h3>
+          <p>
+            <strong>Dates:</strong> {{ pending_booking.date_range_display }} &bull;
+            <strong>Travelers:</strong> {{ pending_booking.guests_count }} guest(s) &bull;
+            <strong>Currency:</strong> {{ pending_booking.currency }}
+          </p>
+          <small>Register a new account or sign in below — your reservation will be confirmed automatically and your PDF voucher will be ready immediately!</small>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="auth-two-col-grid reveal-on-scroll is-visible">
+      <!-- LEFT CARD: REGISTER NEW ACCOUNT -->
+      <div class="content-card">
+        <span class="section-eyebrow">New Traveler</span>
+        <h2 class="card-heading">Create Your Account</h2>
+
+        {% if reg_form.errors %}
+          <div class="form-alert-error" role="alert">
+            <ul>
+              {% for field in reg_form %}
+                {% for error in field.errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              {% endfor %}
+              {% for error in reg_form.non_field_errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'tours:auth' %}" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="action" value="register">
+
+          <div class="form-group">
+            <label for="reg_username">Username</label>
+            <input
+              type="text"
+              name="username"
+              id="reg_username"
+              class="form-control"
+              placeholder="e.g. astrid_no"
+              value="{{ reg_form.username.value|default:'' }}"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="reg_full_name">Full Name (as on passport / travel voucher)</label>
+            <input
+              type="text"
+              name="full_name"
+              id="reg_full_name"
+              class="form-control"
+              placeholder="e.g. Astrid Solberg"
+              value="{{ reg_form.full_name.value|default:'' }}"
+              required
+            >
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="reg_email">Email Address</label>
+              <input
+                type="email"
+                name="email"
+                id="reg_email"
+                class="form-control"
+                placeholder="astrid@example.com"
+                value="{{ reg_form.email.value|default:'' }}"
+                required
+              >
+            </div>
+            <div class="form-group">
+              <label for="reg_phone">Phone (Optional)</label>
+              <input
+                type="text"
+                name="phone"
+                id="reg_phone"
+                class="form-control"
+                placeholder="+47 900 12 345"
+                value="{{ reg_form.phone.value|default:'' }}"
+              >
+            </div>
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="reg_password">Password (min 6 chars)</label>
+              <input
+                type="password"
+                name="password"
+                id="reg_password"
+                class="form-control"
+                placeholder="••••••••"
+                required
+              >
+            </div>
+            <div class="form-group">
+              <label for="reg_password_confirm">Confirm Password</label>
+              <input
+                type="password"
+                name="password_confirm"
+                id="reg_password_confirm"
+                class="form-control"
+                placeholder="••••••••"
+                required
+              >
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary-gold btn-full-width">
+            {% if pending_booking %}
+              Register &amp; Finalize Saved Norway Booking ✦
+            {% else %}
+              Create Traveler Account →
+            {% endif %}
+          </button>
+        </form>
+      </div>
+
+      <!-- RIGHT CARD: SIGN IN TO EXISTING ACCOUNT -->
+      <div class="content-card auth-login-card">
+        <span class="section-eyebrow">Returning Traveler</span>
+        <h2 class="card-heading">Sign In to Your Account</h2>
+
+        {% if login_error %}
+          <div class="form-alert-error" role="alert">
+            {{ login_error }}
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'tours:auth' %}" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="action" value="login">
+
+          <div class="form-group">
+            <label for="login_username">Username</label>
+            <input
+              type="text"
+              name="username"
+              id="login_username"
+              class="form-control"
+              placeholder="Enter your username"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="login_password">Password</label>
+            <input
+              type="password"
+              name="password"
+              id="login_password"
+              class="form-control"
+              placeholder="Enter your password"
+              required
+            >
+          </div>
+
+          <button type="submit" class="btn-slot-reserve btn-full-width">
+            {% if pending_booking %}
+              Sign In &amp; Confirm Saved Booking →
+            {% else %}
+              Sign In →
+            {% endif %}
+          </button>
+        </form>
+
+        <div class="auth-security-badge">
+          <span>🛡️ Protected by Django PBKDF2-SHA256 Password Hashing &amp; HttpOnly Session Cookies</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
