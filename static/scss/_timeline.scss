@@ -1,0 +1,545 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+/* ==========================================================================
+   5. 7-DAY TIMELINE: GLOWING BLUE LINE, CIRCULAR MARKERS & STICKY SECTION
+   ========================================================================== */
+.itinerary-section {
+  padding: 36px 0 92px;
+  position: relative;
+}
+
+.timeline-controls {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.btn-timeline-control {
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 230, 253, 0.55);
+  background: rgba(240, 249, 255, 0.84);
+  backdrop-filter: blur(12px);
+  color: var(--fjord-navy);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(4, 12, 24, 0.28);
+  transition: var(--transition-smooth);
+}
+
+.btn-timeline-control:hover {
+  background: var(--emerald-accent);
+  color: var(--pure-white);
+  border-color: #7dd3fc;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
+}
+
+.timeline-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 74px;
+  padding: 24px 0;
+}
+
+/* Expressive Central Route Line with Blue Glow */
+.timeline-track {
+  position: absolute;
+  top: 40px;
+  bottom: 40px;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: rgba(125, 211, 252, 0.26);
+  border-radius: 999px;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+  z-index: 1;
+}
+
+.timeline-track-fill {
+  position: relative;
+  width: 100%;
+  height: 0%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e0f2fe 0%, #38bdf8 45%, #0284c7 100%);
+  box-shadow:
+    0 0 18px rgba(56, 189, 248, 0.95),
+    0 0 36px rgba(14, 165, 233, 0.72);
+  transition: height 0.15s ease-out;
+}
+
+/* Glowing pulse orb at the leading edge of the timeline fill */
+.timeline-track-fill::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #38bdf8;
+  box-shadow: 0 0 18px #38bdf8, 0 0 32px #0ea5e9;
+}
+
+.day-card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  column-gap: 76px;
+  row-gap: 24px;
+  align-items: start;
+}
+
+.day-card-reverse {
+  grid-template-columns: 1.05fr 0.95fr;
+}
+
+.day-card-reverse .day-image-col {
+  order: 2;
+}
+
+.day-card-reverse .day-content-col {
+  order: 1;
+}
+
+/* Sticky Image Column: Stays Fixed During Scroll While Adjacent Card/Details Scroll */
+.day-image-col.sticky-scroll-element {
+  position: sticky;
+  top: 104px;
+  align-self: start;
+}
+
+.day-card .day-experience-panel {
+  order: 3;
+  grid-column: 1 / -1;
+}
+
+/* Expressive Circular Day Markers with Arctic Blue Glow */
+.day-node-badge {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(8, 22, 38, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2.5px solid rgba(125, 211, 252, 0.75);
+  box-shadow:
+    0 0 22px rgba(56, 189, 248, 0.52),
+    inset 0 0 14px rgba(56, 189, 248, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: var(--transition-smooth);
+}
+
+.day-node-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #7dd3fc;
+}
+
+.day-node-num {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--pure-white);
+  text-shadow: 0 0 12px rgba(125, 211, 252, 0.8);
+}
+
+.day-card.is-in-view .day-node-badge,
+.day-card.is-expanded-card .day-node-badge {
+  border-color: #ffffff;
+  background: linear-gradient(135deg, #0284c7, #0b1e33);
+  transform: translate(-50%, 0) scale(1.13);
+  box-shadow:
+    0 0 0 8px rgba(56, 189, 248, 0.24),
+    0 0 34px rgba(56, 189, 248, 0.95),
+    inset 0 0 16px rgba(255, 255, 255, 0.45);
+}
+
+/* SOFT CLOUD / BRUSH MASKED IMAGE CONTAINER */
+.day-image-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.day-image-interactive-box {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 34px;
+  background: var(--fjord-navy);
+  min-height: 390px;
+  box-shadow: 0 24px 54px -12px rgba(3, 10, 22, 0.55);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.52s ease;
+  -webkit-mask-image: radial-gradient(ellipse 96% 94% at 50% 50%, #000 76%, rgba(0,0,0,0.68) 89%, transparent 100%);
+  mask-image: radial-gradient(ellipse 96% 94% at 50% 50%, #000 76%, rgba(0,0,0,0.68) 89%, transparent 100%);
+}
+
+.day-image-interactive-box.brush-mask-odd {
+  clip-path: url(#cloud-brush-clip-a);
+}
+
+.day-image-interactive-box.brush-mask-even {
+  clip-path: url(#cloud-brush-clip-b);
+}
+
+.day-photo {
+  display: block;
+  width: 100%;
+  height: 395px;
+  object-fit: cover;
+  transform: scale(1.02);
+  filter: saturate(1.05) contrast(1.03);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+}
+
+.day-photo-cloud-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 62%, rgba(14, 34, 56, 0.35) 92%, rgba(8, 20, 35, 0.72) 100%),
+    linear-gradient(180deg, transparent 64%, rgba(8, 20, 35, 0.65) 100%);
+}
+
+.day-image-interactive-box:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 30px 64px -12px rgba(56, 189, 248, 0.45);
+}
+
+.day-image-interactive-box:hover .day-photo {
+  transform: scale(1.08);
+  filter: saturate(1.14) brightness(1.05);
+}
+
+.day-image-interactive-box.is-expanded {
+  transform: scale(1.02);
+  box-shadow: 0 28px 64px -10px rgba(56, 189, 248, 0.58);
+}
+
+.day-image-interactive-box.is-expanded .day-photo {
+  transform: scale(1.09);
+  filter: saturate(1.16) contrast(1.06);
+}
+
+.day-photo-prompt {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: rgba(8, 22, 38, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--pure-white);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  box-shadow: 0 8px 24px rgba(3, 10, 22, 0.45);
+  white-space: nowrap;
+  transition: var(--transition-smooth);
+}
+
+.day-image-interactive-box:hover .day-photo-prompt,
+.day-image-interactive-box.is-expanded .day-photo-prompt {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  border-color: #e0f2fe;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.65);
+}
+
+/* Frosted Glass Day Text Content Card */
+.day-content-col {
+  padding: 36px 42px;
+  min-height: 395px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.day-card.is-expanded-card .day-content-col {
+  border-color: rgba(125, 211, 252, 0.9);
+  box-shadow: var(--frosted-shadow-hover);
+}
+
+.day-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.day-location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(186, 230, 253, 0.8);
+  color: var(--fjord-navy);
+  font-size: 0.81rem;
+  font-weight: 600;
+}
+
+.weather-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(224, 242, 254, 0.85);
+  border: 1px solid rgba(125, 211, 252, 0.85);
+  color: #0369a1;
+  font-size: 0.81rem;
+}
+
+.day-title {
+  font-family: var(--font-serif);
+  font-size: 1.88rem;
+  color: var(--fjord-navy);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.day-title-prefix {
+  color: #0369a1;
+}
+
+.day-atmosphere-box {
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-left: 4px solid var(--emerald-accent);
+  margin-bottom: 20px;
+}
+
+.atmosphere-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #075985;
+  margin-bottom: 6px;
+}
+
+.atmosphere-text {
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+.btn-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--emerald-accent);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--fjord-teal);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-read-more:hover,
+.btn-read-more.is-open {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  border-color: #38bdf8;
+  color: var(--pure-white);
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+}
+
+.btn-read-more.is-open .btn-toggle-arrow {
+  transform: rotate(180deg);
+}
+
+.btn-toggle-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* FULL-WIDTH HORIZONTAL EXPANDABLE EXPERIENCE DRAWER (FROSTED GLASS) */
+.day-experience-panel {
+  width: 100%;
+}
+
+.experience-panel-inner {
+  padding: 30px 36px;
+  border: 1.5px solid rgba(186, 230, 253, 0.85);
+}
+
+.experience-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(186, 230, 253, 0.65);
+}
+
+.experience-eyebrow {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #075985;
+}
+
+.experience-heading {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  color: var(--fjord-navy);
+  line-height: 1.2;
+}
+
+/* Horizontal Side-by-Side Grid for Morning / Afternoon / Evening */
+.experience-horizontal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.exp-slot {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  padding: 22px 24px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(11, 30, 51, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.exp-slot:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--arctic-cyan);
+}
+
+.exp-slot-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exp-slot-icon {
+  font-size: 1.15rem;
+}
+
+.exp-time-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #075985;
+}
+
+.exp-slot p {
+  font-size: 0.93rem;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.experience-panel-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(186, 230, 253, 0.65);
+}
+
+.experience-footer-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.coordinates-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(224, 242, 254, 0.85);
+  border: 1px solid rgba(125, 211, 252, 0.7);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--fjord-teal);
+}
+
+.btn-inline-book {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: var(--pure-white);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35);
+  transition: var(--transition-smooth);
+}
+
+.btn-inline-book:hover {
+  background: var(--fjord-navy);
+  transform: translateX(3px);
+}
+
+.mid-itinerary-divider {
+  text-align: center;
+  padding: 10px 0;
+  position: relative;
+  z-index: 3;
+}
+
+.mid-itinerary-divider svg {
+  width: 100%;
+  max-width: 680px;
+  height: 42px;
+  display: block;
+  margin: 0 auto;
+}
+
+.divider-caption {
+  display: inline-block;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: rgba(240, 249, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fjord-navy);
+  box-shadow: var(--frosted-shadow);
+}
+

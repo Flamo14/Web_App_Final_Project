@@ -1,0 +1,346 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+/* ==========================================================================
+   3. CINEMATIC HERO SECTION WITH FJORD MIST DAWN PHOTOGRAPH
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  min-height: 96vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 0 135px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(186, 230, 253, 0.16);
+}
+
+.hero-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  will-change: transform;
+}
+
+.hero-bg-image {
+  width: 100%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center 46%;
+  filter: brightness(1.03) contrast(1.07) saturate(1.12);
+  animation: heroSlowZoom 18s ease-out forwards;
+}
+
+@keyframes heroSlowZoom {
+  0% { transform: scale(1.08); }
+  100% { transform: scale(1.01); }
+}
+
+/* Balanced atmospheric vignette that highlights the misty fjord peaks & dawn reflection */
+.hero-mist-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 65% at 50% 45%, rgba(7, 18, 32, 0.08) 0%, rgba(7, 18, 32, 0.45) 100%),
+    linear-gradient(
+      180deg,
+      rgba(6, 16, 28, 0.52) 0%,
+      rgba(11, 28, 46, 0.12) 36%,
+      rgba(11, 28, 46, 0.28) 70%,
+      rgba(8, 21, 36, 0.90) 100%
+    );
+}
+
+.hero-Atmospheric-fog {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 38%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(186, 230, 253, 0.08) 45%,
+    rgba(8, 21, 36, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-editorial-container {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 980px;
+  margin-top: 24px;
+}
+
+/* Mist-faded "NORWAY" Hero Display Title (Inspired by Template 1 'GO TRAVEL' in Mountain Mist) */
+.hero-cinematic-title {
+  font-family: var(--font-serif);
+  font-size: clamp(4.2rem, 9.5vw, 8.2rem);
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  line-height: 0.98;
+  margin-bottom: 12px;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    rgba(240, 249, 255, 0.96) 52%,
+    rgba(186, 230, 253, 0.38) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 14px 36px rgba(4, 12, 24, 0.55));
+}
+
+.hero-cinematic-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.45rem, 2.5vw, 2.2rem);
+  color: #ffffff;
+  margin: 0 auto 12px;
+  text-shadow: 0 4px 20px rgba(4, 12, 24, 0.85);
+}
+
+.hero-cinematic-desc {
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  color: #dbeafe;
+  max-width: 680px;
+  margin: 0 auto 32px;
+  text-shadow: 0 2px 14px rgba(4, 12, 24, 0.85);
+}
+
+.hero-cta-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(240, 249, 255, 0.16);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 18px 44px rgba(4, 12, 24, 0.38);
+}
+
+.btn-primary-gold,
+.btn-secondary-nordic,
+.btn-secondary-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition-smooth);
+}
+
+.btn-primary-gold {
+  background: linear-gradient(135deg, #0ea5e9, #0369a1);
+  color: var(--pure-white);
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.42);
+}
+
+.btn-primary-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.65);
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+}
+
+.btn-secondary-nordic {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--fjord-navy);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.btn-secondary-nordic:hover {
+  background: var(--pure-white);
+  color: var(--emerald-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.25);
+}
+
+.season-pill,
+.nordic-pill {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(11, 30, 51, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e0f2fe;
+}
+
+.hero-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.brush-divider-bottom {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  z-index: 4;
+  line-height: 0;
+}
+
+.brush-divider-bottom svg {
+  width: 100%;
+  height: 95px;
+}
+
+/* ==========================================================================
+   4. FROSTED GLASS CONTENT CARDS & HEADINGS OVER STICKY BACKDROP
+   ========================================================================== */
+.frosted-glass-card,
+.content-card,
+.highlight-icon-card,
+.departure-slot-card,
+.pillar-card {
+  background: var(--frosted-card-bg);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid var(--frosted-card-border);
+  border-radius: 28px;
+  box-shadow: var(--frosted-shadow);
+  transition: var(--transition-smooth);
+}
+
+.highlights-strip {
+  padding: 44px 0 48px;
+  background: transparent;
+}
+
+.highlights-intro,
+.timeline-header,
+.departures-header {
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto 44px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #e0f2fe;
+  background: rgba(7, 19, 34, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(125, 211, 252, 0.42);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  text-shadow: 0 1px 6px rgba(4, 12, 24, 0.45);
+}
+
+/* High-contrast eyebrow inside light Frosted Glass cards (WCAG AAA > 7:1 contrast) */
+.frosted-glass-card .section-eyebrow,
+.content-card .section-eyebrow,
+.highlight-icon-card .section-eyebrow,
+.departure-slot-card .section-eyebrow,
+.pillar-card .section-eyebrow {
+  color: #075985;
+  background: rgba(2, 132, 199, 0.11);
+  border: 1px solid rgba(3, 105, 161, 0.28);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  text-shadow: none;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* Section headings inside frosted cards remain deep navy; headings directly over dark fjord backdrop are crisp white */
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  color: var(--fjord-navy);
+  line-height: 1.18;
+  margin-bottom: 14px;
+}
+
+.on-dark-heading,
+.highlights-intro .section-heading,
+.timeline-header .section-heading,
+.departures-header .section-heading {
+  color: var(--pure-white);
+  text-shadow: 0 4px 22px rgba(4, 12, 24, 0.65);
+}
+
+.section-lead {
+  color: var(--text-muted);
+  font-size: 1.04rem;
+}
+
+.on-dark-lead,
+.highlights-intro .section-lead,
+.departures-header .section-lead {
+  color: #dbeafe;
+  text-shadow: 0 2px 12px rgba(4, 12, 24, 0.55);
+}
+
+.highlights-icons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.highlight-icon-card {
+  padding: 28px 22px;
+  text-align: center;
+}
+
+.highlight-icon-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--frosted-shadow-hover);
+  border-color: rgba(125, 211, 252, 0.9);
+}
+
+.highlight-icon-circle {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(125, 211, 252, 0.7);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+}
+
+.highlight-icon-card h3 {
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  color: var(--fjord-navy);
+  margin-bottom: 8px;
+}
+
+.highlight-icon-card p {
+  font-size: 0.89rem;
+  color: var(--text-muted);
+}
+

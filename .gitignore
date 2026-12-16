@@ -1,0 +1,11 @@
+# Python & Django
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+staticfiles/
+
+# Node.js / Frontend Build Tools
+node_modules/
+static/css/style.compiled.css
+static/css/style.compiled.css.map

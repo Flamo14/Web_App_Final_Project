@@ -1,0 +1,255 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+/* ==========================================================================
+   6. ROUTE MAP SECTION RIGHT AFTER DAY 7
+   ========================================================================== */
+.section-wave-divider {
+  line-height: 0;
+  background: transparent;
+}
+
+.section-wave-divider svg {
+  width: 100%;
+  height: 75px;
+}
+
+.route-map-section {
+  background: rgba(7, 19, 34, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--pure-white);
+  padding: 44px 0 90px;
+  border-top: 1px solid rgba(186, 230, 253, 0.14);
+  border-bottom: 1px solid rgba(186, 230, 253, 0.14);
+}
+
+.route-map-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 40px;
+}
+
+.light-eyebrow {
+  color: #7dd3fc;
+}
+
+.light-heading {
+  color: var(--pure-white);
+}
+
+.light-lead {
+  color: #cbd5e1;
+}
+
+.illustrated-map-showcase {
+  margin-bottom: 40px;
+}
+
+.illustrated-map-frame {
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(186, 230, 253, 0.28);
+}
+
+.illustrated-map-img {
+  display: block;
+  width: 100%;
+  max-height: 540px;
+  object-fit: cover;
+}
+
+.interactive-map-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 28px;
+  background: rgba(15, 35, 58, 0.58);
+  backdrop-filter: blur(16px);
+  padding: 24px;
+  border-radius: 28px;
+  border: 1px solid rgba(186, 230, 253, 0.24);
+  box-shadow: var(--frosted-shadow);
+}
+
+.map-stops-sidebar h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+  color: #bae6fd;
+}
+
+.map-sidebar-hint {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.map-stops-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-stop-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(186, 230, 253, 0.16);
+  color: var(--pure-white);
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.map-stop-btn:hover,
+.map-stop-btn.active {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  border-color: #bae6fd;
+  transform: translateX(4px);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+
+.stop-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(7, 19, 34, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.stop-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.stop-info strong {
+  font-size: 0.9rem;
+}
+
+.stop-info small {
+  font-size: 0.75rem;
+  color: #e0f2fe;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.norway-leaflet-canvas {
+  width: 100%;
+  height: 465px;
+  border-radius: 18px;
+  overflow: hidden;
+  z-index: 2;
+  background: #dbeafe;
+  border: 1px solid rgba(186, 230, 253, 0.35);
+}
+
+/* ==========================================================================
+   7. DEPARTURE DATES QUICK-RESERVE CARDS (FROSTED GLASS)
+   ========================================================================== */
+.home-departures-section {
+  padding: 80px 0 64px;
+}
+
+.departures-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.departure-slot-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.departure-slot-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--frosted-shadow-hover);
+  border-color: rgba(125, 211, 252, 0.95);
+}
+
+.slot-season-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(125, 211, 252, 0.7);
+  color: var(--fjord-teal);
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.slot-dates {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--fjord-navy);
+  margin-bottom: 16px;
+}
+
+.slot-details-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(186, 230, 253, 0.65);
+}
+
+.slot-price {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--fjord-navy);
+}
+
+.slot-price small {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.slot-seats {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #075985;
+}
+
+.slot-seats.seats-low {
+  color: #0c4a6e;
+}
+
+.btn-slot-reserve {
+  display: block;
+  text-align: center;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--fjord-navy);
+  color: var(--pure-white);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-slot-reserve:hover {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+}
+

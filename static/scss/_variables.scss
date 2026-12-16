@@ -1,0 +1,69 @@
+// ==========================================================================
+// NORDIC FJORD ODYSSEY — SCSS DESIGN TOKENS & VARIABLES
+// ==========================================================================
+
+// Color Palette
+$fjord-navy: #0b1e33;
+$fjord-deep: #061220;
+$fjord-teal: #0369a1;
+$emerald-accent: #0284c7;
+$arctic-cyan: #38bdf8;
+$arctic-glow: #7dd3fc;
+$glacial-light: #e0f2fe;
+$pure-white: #ffffff;
+$text-main: #0c192c;
+$text-muted: #334155;
+
+// Glassmorphism Surfaces & Shadows
+$glacial-surface: rgba(240, 249, 255, 0.72);
+$glacial-border: rgba(186, 230, 253, 0.68);
+$frosted-card-bg: linear-gradient(
+  135deg,
+  rgba(246, 251, 255, 0.85) 0%,
+  rgba(226, 241, 253, 0.76) 100%
+);
+$frosted-card-border: rgba(255, 255, 255, 0.65);
+$frosted-shadow: 0 22px 52px -12px rgba(3, 10, 22, 0.45),
+  inset 0 1px 1px rgba(255, 255, 255, 0.85);
+$frosted-shadow-hover: 0 28px 64px -10px rgba(14, 165, 233, 0.35),
+  inset 0 1px 2px rgba(255, 255, 255, 0.95);
+$border-soft: rgba(186, 230, 253, 0.55);
+
+// Typography
+$font-serif: 'Cormorant Garamond', Georgia, serif;
+$font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+// Motion & Layout
+$transition-smooth: all 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+$container-max-width: 1620px;
+
+// Responsive Breakpoints Map
+$breakpoints: (
+  'tablet': 992px,
+  'mobile': 768px,
+  'small-mobile': 540px,
+);
+
+// Export SCSS variables as CSS Custom Properties for runtime theming
+:root {
+  --fjord-navy: #{$fjord-navy};
+  --fjord-deep: #{$fjord-deep};
+  --fjord-teal: #{$fjord-teal};
+  --emerald-accent: #{$emerald-accent};
+  --arctic-cyan: #{$arctic-cyan};
+  --arctic-glow: #{$arctic-glow};
+  --glacial-light: #{$glacial-light};
+  --glacial-surface: #{$glacial-surface};
+  --glacial-border: #{$glacial-border};
+  --frosted-card-bg: #{$frosted-card-bg};
+  --frosted-card-border: #{$frosted-card-border};
+  --frosted-shadow: #{$frosted-shadow};
+  --frosted-shadow-hover: #{$frosted-shadow-hover};
+  --pure-white: #{$pure-white};
+  --text-main: #{$text-main};
+  --text-muted: #{$text-muted};
+  --border-soft: #{$border-soft};
+  --font-serif: #{$font-serif};
+  --font-sans: #{$font-sans};
+  --transition-smooth: #{$transition-smooth};
+}

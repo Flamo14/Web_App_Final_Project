@@ -1,0 +1,82 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+/* ==========================================================================
+   11. RESPONSIVE DESIGN (Tablet & Mobile Breakpoints - MO2)
+   ========================================================================== */
+@include respond-to('tablet') {
+  .highlights-icons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .timeline-track,
+  .day-node-badge {
+    display: none;
+  }
+  .day-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    .day-experience-panel {
+      order: 3;
+    }
+  }
+  .day-image-col.sticky-scroll-element,
+  .about-image-col {
+    position: static;
+  }
+  .day-card-reverse {
+    .day-image-col {
+      order: 1;
+    }
+    .day-content-col {
+      order: 2;
+    }
+  }
+  .interactive-map-grid,
+  .two-col-grid,
+  .about-story-grid,
+  .pillars-grid,
+  .auth-two-col-grid,
+  .booking-details-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .departures-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@include respond-to('mobile') {
+  .mobile-menu-toggle {
+    display: flex;
+  }
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(7, 19, 34, 0.98);
+    flex-direction: column;
+    padding: 20px;
+    gap: 16px;
+    display: none;
+    border-bottom: 1px solid rgba(186, 230, 253, 0.15);
+
+    &.is-open {
+      display: flex;
+    }
+  }
+  .nav-list {
+    flex-direction: column;
+    width: 100%;
+  }
+  .nav-auth-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .departures-cards-grid,
+  .highlights-icons-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

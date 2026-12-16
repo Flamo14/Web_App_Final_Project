@@ -1,0 +1,19 @@
+{
+  "name": "nordic-fjord-odyssey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SASS/SCSS preprocessor and PostCSS postprocessor build pipeline for Nordic Fjord Odyssey (Django).",
+  "scripts": {
+    "sass:build": "sass static/scss/main.scss static/css/style.compiled.css --style=expanded --source-map",
+    "postcss:build": "postcss static/css/style.compiled.css -o static/css/style.css --map",
+    "build:css": "npm run sass:build && npm run postcss:build",
+    "watch:css": "sass --watch static/scss/main.scss:static/css/style.compiled.css"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "cssnano": "^7.0.6",
+    "postcss": "^8.4.49",
+    "postcss-cli": "^11.0.0",
+    "sass": "^1.83.4"
+  }
+}

@@ -1,0 +1,38 @@
+// ==========================================================================
+// NORDIC FJORD ODYSSEY — REUSABLE SCSS MIXINS
+// ==========================================================================
+@use 'sass:map';
+@use 'variables' as *;
+
+// Frosted glassmorphism surface (Autoprefixer adds -webkit-backdrop-filter)
+@mixin frosted-glass($bg: rgba(8, 20, 35, 0.68), $blur: 18px, $saturate: 140%) {
+  background: $bg;
+  backdrop-filter: blur($blur) saturate($saturate);
+}
+
+// Flex alignment helper
+@mixin flex-center($justify: center, $gap: 0) {
+  display: flex;
+  align-items: center;
+  justify-content: $justify;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+// Arctic cyan glow effect for interactive accents
+@mixin arctic-glow($radius: 18px, $alpha: 0.55) {
+  box-shadow: 0 0 $radius rgba($arctic-cyan, $alpha);
+}
+
+// Responsive max-width media query mixin driven by $breakpoints map
+@mixin respond-to($breakpoint) {
+  $value: map.get($breakpoints, $breakpoint);
+  @if $value != null {
+    @media (max-width: $value) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint `#{$breakpoint}` in $breakpoints map.";
+  }
+}

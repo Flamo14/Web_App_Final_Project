@@ -67,3 +67,152 @@ if test -z "$VIRTUAL_ENV_DISABLE_PROMPT"
     set -gx _OLD_FISH_PROMPT_OVERRIDE "$VIRTUAL_ENV"
     set -gx VIRTUAL_ENV_PROMPT '(.venv) '
 end
+
+# disable nodeenv's prompt
+# (prompt already changed by original virtualenv's script)
+# https://github.com/ekalinin/nodeenv/issues/26
+set NODE_VIRTUAL_ENV_DISABLE_PROMPT 1
+
+
+# This file must be used with "source bin/activate.fish" *from fish*
+# you cannot run it directly
+
+function deactivate_node -d 'Exit nodeenv and return to normal environment.'
+    # reset old environment variables
+    if test -n "$_OLD_NODE_VIRTUAL_PATH"
+        set -gx PATH $_OLD_NODE_VIRTUAL_PATH
+        set -e _OLD_NODE_VIRTUAL_PATH
+
+        # Activation saves PATH before changing the other variables, so this
+        # also restores them if NODE_VIRTUAL_ENV was removed by the caller.
+        if set -q _OLD_NODE_PATH
+            set -gx NODE_PATH $_OLD_NODE_PATH
+            set -e _OLD_NODE_PATH
+        else
+            set -e NODE_PATH
+        end
+
+        if set -q _OLD_NPM_CONFIG_PREFIX
+            set -gx NPM_CONFIG_PREFIX $_OLD_NPM_CONFIG_PREFIX
+            set -e _OLD_NPM_CONFIG_PREFIX
+        else
+            set -e NPM_CONFIG_PREFIX
+        end
+
+        if set -q _OLD_npm_config_prefix
+            set -gx npm_config_prefix $_OLD_npm_config_prefix
+            set -e _OLD_npm_config_prefix
+        else
+            set -e npm_config_prefix
+        end
+
+    end
+
+    if test -n "$_OLD_NODE_FISH_PROMPT_OVERRIDE"
+        # Set an empty local `$fish_function_path` to allow the removal of
+        # `fish_prompt` using `functions -e`.
+        set -l fish_function_path
+
+        # Prevents error when using nested fish instances
+        if functions -q _node_old_fish_prompt
+            # Erase virtualenv's `fish_prompt` and restore the original.
+            functions -e fish_prompt
+            functions -c _node_old_fish_prompt fish_prompt
+            functions -e _node_old_fish_prompt
+        end
+        set -e _OLD_NODE_FISH_PROMPT_OVERRIDE
+    end
+
+    set -e NODE_VIRTUAL_ENV
+
+    if test (count $argv) = 0 -o "$argv[1]" != "nondestructive"
+        # Self destruct!
+        functions -e deactivate_node
+    end
+end
+
+function freeze -d 'Show a list of installed packages - like `pip freeze`'
+    set -l NPM_VER (npm -v | cut -d '.' -f 1)
+    set -l NPM_LIST
+
+    if test "$NPM_VER" = "0"
+        set NPM_LIST (npm list installed active 2>/dev/null |                       cut -d ' ' -f 1 | grep -v npm)
+    else
+        set -l NPM_LS "npm ls -g"
+        if test (count $argv) -gt 0 -a "$argv[1]" = "-l"
+            set NPM_LS "npm ls"
+            set -e argv[1]
+        end
+        # `path:name@version[:flags]`, one package per line.  The drawn
+        # tree cannot be parsed: it loses the scope of `@scope/name`.
+        # The root is the only line without `/node_modules/` in the path,
+        # and npm and corepack come with node.js itself
+        set NPM_LIST (eval $NPM_LS --depth=0 --parseable --long |             sed -n 's|^.*/node_modules/[^:]*:\([^:]*\).*|\1|p' |             grep -v -E '^(npm|corepack)@')
+    end
+
+    if test (count $argv) = 0
+        printf '%s\n' $NPM_LIST
+    else
+        printf '%s\n' $NPM_LIST > $argv[1]
+    end
+end
+
+# unset irrelevant variables
+deactivate_node nondestructive
+
+# find the directory of this script
+begin
+    set -l SOURCE (status filename)
+    while test -L "$SOURCE"
+        set SOURCE (readlink "$SOURCE")
+    end
+    set -l DIR (dirname (realpath "$SOURCE"))
+
+    # NODE_VIRTUAL_ENV is the parent of the directory where this script is
+    set -gx NODE_VIRTUAL_ENV (dirname "$DIR")
+end
+
+set -gx _OLD_NODE_VIRTUAL_PATH $PATH
+set -gx PATH "$NODE_VIRTUAL_ENV/lib/node_modules/.bin" $PATH
+
+if set -q NODE_PATH
+    set -gx _OLD_NODE_PATH $NODE_PATH
+end
+set -gx NODE_PATH "$NODE_VIRTUAL_ENV/lib/node_modules"
+
+if set -q NPM_CONFIG_PREFIX
+    set -gx _OLD_NPM_CONFIG_PREFIX $NPM_CONFIG_PREFIX
+end
+set -gx NPM_CONFIG_PREFIX "$NODE_VIRTUAL_ENV"
+
+if set -q npm_config_prefix
+    set -gx _OLD_npm_config_prefix $npm_config_prefix
+end
+set -gx npm_config_prefix "$NODE_VIRTUAL_ENV"
+
+
+if test -z "$NODE_VIRTUAL_ENV_DISABLE_PROMPT"
+    # Copy the current `fish_prompt` function as `_node_old_fish_prompt`.
+    functions -c fish_prompt _node_old_fish_prompt
+
+    function fish_prompt
+        # Save the current $status, for fish_prompts that display it.
+        set -l old_status $status
+
+        # Prompt override provided?
+        # If not, just prepend the environment name.
+        if test -n "(.venv)"
+            printf '%s%s ' "(.venv)" (set_color normal)
+        else
+            printf '%s(%s) ' (set_color normal) (basename "$NODE_VIRTUAL_ENV")
+        end
+
+        # Restore the original $status
+        echo "exit $old_status" | source
+        _node_old_fish_prompt
+    end
+
+    set -gx _OLD_NODE_FISH_PROMPT_OVERRIDE "$NODE_VIRTUAL_ENV"
+end
+
+set -e NODE_VIRTUAL_ENV_DISABLE_PROMPT
