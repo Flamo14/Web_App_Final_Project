@@ -92,15 +92,18 @@
           <!-- Interactive jQuery 5-Star Picker -->
           <div class="form-group">
             <label for="id_rating">Your Overall Rating</label>
-            <div class="star-picker-row" role="radiogroup" aria-label="Choose Star Rating">
-              {% for i in "12345" %}
-                <button
-                  type="button"
-                  class="star-picker-btn is-filled"
-                  data-value="{{ forloop.counter }}"
-                  aria-label="Rate {{ forloop.counter }} stars"
-                >★</button>
-              {% endfor %}
+            <div class="star-picker-wrap">
+              <div class="star-picker-row" id="starPickerRow" role="radiogroup" aria-label="Choose Star Rating">
+                {% for i in "12345" %}
+                  <button
+                    type="button"
+                    class="star-picker-btn is-filled"
+                    data-value="{{ forloop.counter }}"
+                    aria-label="Rate {{ forloop.counter }} stars"
+                  >★</button>
+                {% endfor %}
+              </div>
+              <span class="star-rating-label" id="starRatingLabel" aria-live="polite">5 / 5 — Exceptional Odyssey!</span>
             </div>
             <input type="hidden" name="rating" id="id_rating" value="{{ form.rating.value|default:5 }}">
           </div>
@@ -134,10 +137,11 @@
             <div class="form-group">
               <label for="id_travel_month">Travel Month</label>
               <select name="travel_month" id="id_travel_month" class="form-control">
-                <option value="May 2026">May 2026</option>
-                <option value="June 2026" selected>June 2026</option>
-                <option value="July 2026">July 2026</option>
-                <option value="August 2026">August 2026</option>
+                <option value="May 2027">May 2027</option>
+                <option value="June 2027" selected>June 2027</option>
+                <option value="July 2027">July 2027</option>
+                <option value="August 2027">August 2027</option>
+                <option value="Summer 2026">Summer 2026</option>
                 <option value="Summer 2025">Summer 2025</option>
               </select>
             </div>

@@ -19,6 +19,33 @@
 
 <section class="subpage-section">
   <div class="container">
+    <!-- 3-STEP UX BOOKING PROGRESS STEPPER: ALL COMPLETED -->
+    <nav class="booking-stepper reveal-on-scroll is-visible" aria-label="Booking Progress">
+      <div class="stepper-item is-completed">
+        <span class="stepper-circle">✓</span>
+        <div class="stepper-text">
+          <strong>Configure Trip</strong>
+          <small>{{ booking.date_slot.date_range_display }}</small>
+        </div>
+      </div>
+      <div class="stepper-connector is-completed" aria-hidden="true"></div>
+      <div class="stepper-item is-completed">
+        <span class="stepper-circle">✓</span>
+        <div class="stepper-text">
+          <strong>Traveler Account</strong>
+          <small>{{ booking.full_name }}</small>
+        </div>
+      </div>
+      <div class="stepper-connector is-completed" aria-hidden="true"></div>
+      <div class="stepper-item is-active is-completed" aria-current="step">
+        <span class="stepper-circle">✓</span>
+        <div class="stepper-text">
+          <strong>Confirmed &amp; PDF Ready</strong>
+          <small>Ref: {{ booking.booking_reference }}</small>
+        </div>
+      </div>
+    </nav>
+
     <div class="confirmation-card content-card reveal-on-scroll is-visible">
       <div class="confirmation-top-bar">
         <div>

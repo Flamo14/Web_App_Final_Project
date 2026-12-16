@@ -119,7 +119,7 @@ class Booking(models.Model):
     def save(self, *args, **kwargs):
         if not self.booking_reference:
             short_uid = uuid.uuid4().hex[:6].upper()
-            self.booking_reference = f"NOR-26-{short_uid}"
+            self.booking_reference = f"NOR-27-{short_uid}"
         if not self.total_price_eur and self.date_slot_id:
             self.total_price_eur = self.date_slot.price_eur * Decimal(self.guests_count)
         if not self.total_price_converted:
@@ -149,7 +149,7 @@ class Review(models.Model):
     )
     title = models.CharField(max_length=150)
     comment = models.TextField()
-    travel_month = models.CharField(max_length=40, default="June 2026")
+    travel_month = models.CharField(max_length=40, default="June 2027")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

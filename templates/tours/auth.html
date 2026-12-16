@@ -21,6 +21,32 @@
   <div class="container">
     <!-- SAVED PENDING BOOKING IN SESSION BANNER -->
     {% if pending_booking %}
+      <nav class="booking-stepper reveal-on-scroll is-visible" aria-label="Booking Progress">
+        <a href="{% url 'tours:reservation' %}" class="stepper-item is-completed nav-transition-link">
+          <span class="stepper-circle">✓</span>
+          <div class="stepper-text">
+            <strong>Configure Trip</strong>
+            <small>{{ pending_booking.date_range_display }}</small>
+          </div>
+        </a>
+        <div class="stepper-connector is-completed" aria-hidden="true"></div>
+        <div class="stepper-item is-active" aria-current="step">
+          <span class="stepper-circle">2</span>
+          <div class="stepper-text">
+            <strong>Traveler Account</strong>
+            <small>Register or Sign In</small>
+          </div>
+        </div>
+        <div class="stepper-connector" aria-hidden="true"></div>
+        <div class="stepper-item">
+          <span class="stepper-circle">3</span>
+          <div class="stepper-text">
+            <strong>Confirmed &amp; PDF</strong>
+            <small>Instant Official Voucher</small>
+          </div>
+        </div>
+      </nav>
+
       <div class="pending-session-banner reveal-on-scroll is-visible">
         <div class="pending-banner-icon">✦</div>
         <div class="pending-banner-body">
@@ -31,6 +57,11 @@
             <strong>Currency:</strong> {{ pending_booking.currency }}
           </p>
           <small>Register a new account or sign in below — your reservation will be confirmed automatically and your PDF voucher will be ready immediately!</small>
+        </div>
+        <div class="pending-banner-actions">
+          <a href="{% url 'tours:reservation' %}" class="btn-edit-session-booking nav-transition-link">
+            ✎ Change Dates or Guests
+          </a>
         </div>
       </div>
     {% endif %}

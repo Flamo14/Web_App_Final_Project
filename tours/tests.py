@@ -46,13 +46,13 @@ class NorwayDatabaseModelsTest(TestCase):
 
     def test_2_date_slots_and_seat_availability(self):
         """Verify TourDateSlot computes available seats and formatted date range."""
-        slot = TourDateSlot.objects.get(start_date=date(2026, 5, 20))
+        slot = TourDateSlot.objects.get(start_date=date(2027, 5, 20))
         self.assertEqual(slot.price_eur, Decimal('2450.00'))
         self.assertEqual(slot.available_seats, 12)  # 16 max - 4 booked
-        self.assertEqual(slot.date_range_display, '20.05.2026 – 27.05.2026')
+        self.assertEqual(slot.date_range_display, '20.05.2027 – 27.05.2027')
 
     def test_3_booking_creation_and_price_calculation(self):
-        """Verify Booking auto-generates unique NOR-26-* reference and calculates total price."""
+        """Verify Booking auto-generates unique NOR-27-* reference and calculates total price."""
         slot = TourDateSlot.objects.first()
         booking = Booking.objects.create(
             user=self.user,
@@ -62,7 +62,7 @@ class NorwayDatabaseModelsTest(TestCase):
             guests_count=2,
             currency='EUR'
         )
-        self.assertTrue(booking.booking_reference.startswith('NOR-26-'))
+        self.assertTrue(booking.booking_reference.startswith('NOR-27-'))
         self.assertEqual(booking.total_price_eur, Decimal('4900.00'))  # 2 * 2450.00
         self.assertEqual(booking.status, 'CONFIRMED')
 
@@ -77,7 +77,7 @@ class NorwayDatabaseModelsTest(TestCase):
             rating=5,
             title='Magical Fjord Odyssey',
             comment='Best trip of my life!',
-            travel_month='June 2026'
+            travel_month='June 2027'
         )
         self.assertEqual(Review.objects.count(), initial_count + 1)
         self.assertEqual(new_review.rating, 5)
@@ -229,7 +229,7 @@ class ContentAndReviewsBackendTest(TestCase):
             "rating": 5,
             "title": "<script>evil()</script>Magical Lofoten Kayaking",
             "comment": "<b>Unforgettable</b> midnight sun views over Reinebringen!",
-            "travel_month": "July 2026",
+            "travel_month": "July 2027",
         }
         post_resp = self.client.post(reverse("tours:reviews"), post_data, follow=True)
         self.assertEqual(post_resp.status_code, 200)
@@ -251,7 +251,7 @@ class SessionAndReservationFlowTest(TestCase):
     def setUp(self):
         cache.clear()
         call_command("seed_norway_data")
-        self.slot_june = TourDateSlot.objects.get(start_date=date(2026, 6, 10))
+        self.slot_june = TourDateSlot.objects.get(start_date=date(2027, 6, 10))
 
     def test_12_anonymous_reservation_saves_to_session_and_redirects_to_auth(self):
         """
@@ -469,6 +469,33 @@ class SEOAccessibilityAndSecurityTest(TestCase):
         self.assertContains(resp, 'class="skip-to-content"')
         self.assertContains(resp, 'aria-expanded="false"')
         self.assertContains(resp, 'rel="canonical"')
+
+    def test_23_ux_stepper_session_edit_control_and_wcag_widgets(self):
+        """
+        Verify UX Heuristics & WCAG 2.1 enhancements:
+        - 3-step Booking Progress Stepper (.booking-stepper) & seat limit attributes on /reservation/
+        - 'Change Dates or Guests' (.btn-edit-session-booking) control on /auth/ when pending_booking exists
+        - Live descriptive rating label (#starRatingLabel) on /reviews/
+        """
+        res_resp = self.client.get(reverse("tours:reservation"))
+        self.assertEqual(res_resp.status_code, 200)
+        self.assertContains(res_resp, 'class="booking-stepper')
+        self.assertContains(res_resp, "data-available-seats=")
+        self.assertContains(res_resp, 'id="calcExchangeRateNote"')
+
+        slot = TourDateSlot.objects.first()
+        self.client.post(
+            reverse("tours:reservation"),
+            {"date_slot": slot.pk, "guests_count": 2, "currency": "EUR"},
+        )
+        auth_resp = self.client.get(reverse("tours:auth"))
+        self.assertEqual(auth_resp.status_code, 200)
+        self.assertContains(auth_resp, "btn-edit-session-booking")
+        self.assertContains(auth_resp, "Change Dates or Guests")
+
+        rev_resp = self.client.get(reverse("tours:reviews"))
+        self.assertEqual(rev_resp.status_code, 200)
+        self.assertContains(rev_resp, 'id="starRatingLabel"')
 
 
 

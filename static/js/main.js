@@ -13,6 +13,9 @@
   "use strict";
 
   $(function () {
+    var prefersReducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     /* ======================================================================
        1. SMOOTH PAGE TRANSITIONS & MOBILE MENU
        ====================================================================== */
@@ -21,6 +24,7 @@
     $(document).on("click", "a.nav-transition-link", function (e) {
       var href = $(this).attr("href");
       if (
+        prefersReducedMotion ||
         !href ||
         href.indexOf("#") === 0 ||
         e.ctrlKey ||
@@ -149,14 +153,26 @@
       }
 
       if (shouldOpen) {
-        $panel.stop(true, true).slideDown(420);
+        var isSingleInteractive = typeof forceState === "undefined";
+        $panel.stop(true, true).slideDown(prefersReducedMotion ? 0 : 420, function () {
+          if (isSingleInteractive && $panel.is(":visible")) {
+            var panelTop = $panel.offset().top;
+            var viewportBottom = $(window).scrollTop() + $(window).height();
+            if (panelTop + 190 > viewportBottom) {
+              $("html, body").animate(
+                { scrollTop: Math.max(0, panelTop - $(window).height() * 0.44) },
+                prefersReducedMotion ? 0 : 460
+              );
+            }
+          }
+        });
         $imgBox.addClass("is-expanded").attr("aria-expanded", "true");
         $card.addClass("is-expanded-card");
         $btn.addClass("is-open").attr("aria-expanded", "true");
         $promptText.text("Showing Full Day " + dayNum + " Experience ✓");
         $btnText.text("Hide Day " + dayNum + " Details");
       } else {
-        $panel.stop(true, true).slideUp(360);
+        $panel.stop(true, true).slideUp(prefersReducedMotion ? 0 : 360);
         $imgBox.removeClass("is-expanded").attr("aria-expanded", "false");
         $card.removeClass("is-expanded-card");
         $btn.removeClass("is-open").attr("aria-expanded", "false");
@@ -283,19 +299,47 @@
       var $guestsInput = $("#id_guests_count");
       var $currencyInput = $("#id_currency");
 
+      function getMaxAllowedGuests() {
+        var $opt = $slotSelect.find("option:selected");
+        var avail = parseInt($opt.data("available-seats"), 10);
+        if (isNaN(avail) || avail < 1) {
+          avail = 12;
+        }
+        return Math.min(12, avail);
+      }
+
       function refreshLivePrice() {
         var slotId = $slotSelect.val();
+        var $selectedOpt = $slotSelect.find("option:selected");
+        var maxAllowed = getMaxAllowedGuests();
+        var availSeats = parseInt($selectedOpt.data("available-seats"), 10) || maxAllowed;
+
+        $guestsInput.attr("max", maxAllowed);
         var guests = parseInt($guestsInput.val(), 10) || 1;
-        guests = Math.max(1, Math.min(12, guests));
+        guests = Math.max(1, Math.min(maxAllowed, guests));
+        $guestsInput.val(guests);
+
+        $("#guestMinusBtn").prop("disabled", guests <= 1);
+        $("#guestPlusBtn").prop("disabled", guests >= maxAllowed);
+        if (guests >= maxAllowed) {
+          $("#guestLimitHint").text("Max " + maxAllowed + " seat(s) available for this date");
+        } else {
+          $("#guestLimitHint").text("Up to " + maxAllowed + " seats available");
+        }
+
         var currency = $currencyInput.val() || "EUR";
 
         // Update active currency pill button
         $(".currency-pill-btn").removeClass("active");
         $('.currency-pill-btn[data-currency="' + currency + '"]').addClass("active");
 
-        // Update selected date label in calculator card
-        var selectedSlotText = $slotSelect.find("option:selected").text();
-        $("#calcSelectedDates").text(selectedSlotText);
+        // Update clean date & season/seat availability labels in calculator card
+        var cleanDateRange = $selectedOpt.data("date-range") || $selectedOpt.text();
+        var seasonName = $selectedOpt.data("season") || "";
+        $("#calcSelectedDates").text(cleanDateRange);
+        $("#calcSelectedAvailability").text(
+          (seasonName ? seasonName + " • " : "") + availSeats + " seats left"
+        );
         $("#calcSelectedGuests").text(guests + (guests === 1 ? " Traveler" : " Travelers"));
 
         $.ajax({
@@ -317,14 +361,36 @@
               maximumFractionDigits: 2,
             });
 
+            var $totalEl = $("#calcTotalPrice");
             if (data.currency === "NOK") {
-              $("#calcTotalPrice").text(totalFormatted + " kr (NOK)");
+              $totalEl.text(totalFormatted + " kr (NOK)");
               $("#calcPerGuestPrice").text(perGuestFormatted + " kr / guest");
             } else {
-              $("#calcTotalPrice").text(sym + totalFormatted + " " + data.currency);
+              $totalEl.text(sym + totalFormatted + " " + data.currency);
               $("#calcPerGuestPrice").text(sym + perGuestFormatted + " / guest");
             }
-            $("#calcBaseEurNote").text("Base EUR total: €" + parseFloat(data.total_eur).toLocaleString("en-US", { minimumFractionDigits: 2 }));
+
+            $("#calcBaseEurNote").text(
+              "Base EUR total: €" +
+                parseFloat(data.total_eur).toLocaleString("en-US", { minimumFractionDigits: 2 })
+            );
+
+            if (data.currency === "EUR") {
+              $("#calcExchangeRateNote").text("Direct EUR pricing • Official rate");
+            } else if (data.rates && data.rates[data.currency]) {
+              $("#calcExchangeRateNote").text(
+                "Live ECB Rate: 1 EUR = " +
+                  parseFloat(data.rates[data.currency]).toFixed(2) +
+                  " " +
+                  data.currency
+              );
+            }
+
+            if (!prefersReducedMotion && $totalEl.length) {
+              $totalEl.removeClass("is-price-updated");
+              void $totalEl[0].offsetWidth;
+              $totalEl.addClass("is-price-updated");
+            }
           },
         });
       }
@@ -341,7 +407,8 @@
       $(document).on("click", ".guest-step-btn", function () {
         var step = parseInt($(this).data("step"), 10) || 0;
         var current = parseInt($guestsInput.val(), 10) || 1;
-        var nextVal = Math.max(1, Math.min(12, current + step));
+        var maxAllowed = getMaxAllowedGuests();
+        var nextVal = Math.max(1, Math.min(maxAllowed, current + step));
         $guestsInput.val(nextVal).trigger("change");
       });
 
@@ -349,15 +416,44 @@
     }
 
     /* ======================================================================
-       6. REVIEWS STAR RATING SELECTOR & FOOTER NEWSLETTER
+       6. REVIEWS STAR RATING SELECTOR (HOVER PREVIEW + CLICK) & NEWSLETTER
        ====================================================================== */
-    $(document).on("click", ".star-picker-btn", function () {
-      var val = parseInt($(this).data("value"), 10) || 5;
-      $("#id_rating").val(val);
+    var starDescriptions = {
+      5: "5 / 5 — Exceptional Odyssey!",
+      4: "4 / 5 — Memorable Journey",
+      3: "3 / 5 — Good Experience",
+      2: "2 / 5 — Fair Experience",
+      1: "1 / 5 — Needs Improvement",
+    };
+
+    function renderStarRatingState(targetVal, isHoverPreview) {
+      var val = Math.max(1, Math.min(5, parseInt(targetVal, 10) || 5));
       $(".star-picker-btn").each(function () {
         var starVal = parseInt($(this).data("value"), 10);
         $(this).toggleClass("is-filled", starVal <= val);
+        $(this).toggleClass("is-hover-preview", Boolean(isHoverPreview && starVal <= val));
       });
+      $("#starRatingLabel").text(starDescriptions[val] || starDescriptions[5]);
+    }
+
+    if ($("#starPickerRow").length) {
+      renderStarRatingState($("#id_rating").val() || 5, false);
+    }
+
+    $(document).on("mouseenter", ".star-picker-btn", function () {
+      var hoverVal = parseInt($(this).data("value"), 10) || 5;
+      renderStarRatingState(hoverVal, true);
+    });
+
+    $(document).on("mouseleave", "#starPickerRow", function () {
+      var committedVal = parseInt($("#id_rating").val(), 10) || 5;
+      renderStarRatingState(committedVal, false);
+    });
+
+    $(document).on("click", ".star-picker-btn", function () {
+      var val = parseInt($(this).data("value"), 10) || 5;
+      $("#id_rating").val(val);
+      renderStarRatingState(val, false);
     });
 
     $("#newsletterForm").on("submit", function (e) {

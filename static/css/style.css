@@ -610,13 +610,37 @@ body.is-transitioning {
 
 .section-eyebrow {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: #7dd3fc;
-  margin-bottom: 10px;
-  text-shadow: 0 2px 10px rgba(4, 12, 24, 0.5);
+  letter-spacing: 0.15em;
+  color: #e0f2fe;
+  background: rgba(7, 19, 34, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(125, 211, 252, 0.42);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  text-shadow: 0 1px 6px rgba(4, 12, 24, 0.45);
+}
+
+/* High-contrast eyebrow inside light Frosted Glass cards (WCAG AAA > 7:1 contrast) */
+.frosted-glass-card .section-eyebrow,
+.content-card .section-eyebrow,
+.highlight-icon-card .section-eyebrow,
+.departure-slot-card .section-eyebrow,
+.pillar-card .section-eyebrow {
+  color: #075985;
+  background: rgba(2, 132, 199, 0.11);
+  border: 1px solid rgba(3, 105, 161, 0.28);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  text-shadow: none;
+}
+
+.text-muted {
+  color: var(--text-muted);
 }
 
 /* Section headings inside frosted cards remain deep navy; headings directly over dark fjord backdrop are crisp white */
@@ -1013,7 +1037,7 @@ body.is-transitioning {
 }
 
 .day-title-prefix {
-  color: var(--emerald-accent);
+  color: #0369a1;
 }
 
 .day-atmosphere-box {
@@ -1027,9 +1051,10 @@ body.is-transitioning {
 
 .atmosphere-label {
   font-size: 0.74rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--fjord-teal);
+  color: #075985;
   margin-bottom: 6px;
 }
 
@@ -1097,7 +1122,7 @@ body.is-transitioning {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--emerald-accent);
+  color: #075985;
 }
 
 .experience-heading {
@@ -1149,7 +1174,7 @@ body.is-transitioning {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--fjord-teal);
+  color: #075985;
 }
 
 .exp-slot p {
@@ -1456,12 +1481,12 @@ body.is-transitioning {
 
 .slot-seats {
   font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--emerald-accent);
+  font-weight: 700;
+  color: #075985;
 }
 
 .slot-seats.seats-low {
-  color: #0369a1;
+  color: #0c4a6e;
 }
 
 .btn-slot-reserve {
@@ -1492,8 +1517,8 @@ body.is-transitioning {
   padding: 140px 0 85px;
   background: linear-gradient(
     180deg,
-    rgba(6, 18, 32, 0.62) 0%,
-    rgba(11, 30, 51, 0.38) 100%
+    rgba(6, 18, 32, 0.76) 0%,
+    rgba(11, 30, 51, 0.56) 100%
   );
   color: var(--pure-white);
   text-align: center;
@@ -1546,13 +1571,18 @@ body.is-transitioning {
   width: 100%;
   padding: 12px 16px;
   border-radius: 14px;
-  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  border: 1.5px solid rgba(100, 116, 139, 0.45);
   font-family: var(--font-sans);
   font-size: 0.95rem;
   color: var(--text-main);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(8px);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.form-control::placeholder {
+  color: #475569;
+  opacity: 0.85;
 }
 
 .form-control:focus {
@@ -1809,7 +1839,7 @@ body.is-transitioning {
   display: block;
   font-family: var(--font-serif);
   font-size: 2.2rem;
-  color: var(--emerald-accent);
+  color: #0369a1;
   line-height: 1;
 }
 
@@ -1846,7 +1876,7 @@ body.is-transitioning {
   font-family: var(--font-serif);
   font-size: 2.6rem;
   font-weight: 700;
-  color: rgba(2, 132, 199, 0.25);
+  color: rgba(3, 105, 161, 0.72);
   line-height: 1;
   margin-bottom: 8px;
 }
@@ -1857,7 +1887,7 @@ body.is-transitioning {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--emerald-accent);
+  color: #075985;
   margin-bottom: 6px;
 }
 
@@ -1978,9 +2008,16 @@ body.is-transitioning {
 }
 
 .detail-value.ref-code {
-  color: var(--emerald-accent);
+  color: #075985;
+  font-weight: 700;
   font-family: monospace;
   font-size: 1.25rem;
+}
+
+.booking-detail-item small,
+.my-booking-price small {
+  color: var(--text-muted);
+  font-size: 0.82rem;
 }
 
 .special-requests-summary {
@@ -2018,7 +2055,7 @@ body.is-transitioning {
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--emerald-accent);
+  color: #075985;
 }
 
 .mini-day-item strong {
@@ -2083,9 +2120,14 @@ body.is-transitioning {
 
 .filter-label {
   font-weight: 600;
-  font-size: 0.92rem;
-  color: #e0f2fe;
-  text-shadow: 0 2px 10px rgba(4, 12, 24, 0.5);
+  font-size: 0.88rem;
+  color: #f0f9ff;
+  background: rgba(7, 19, 34, 0.70);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(186, 230, 253, 0.38);
+  padding: 7px 16px;
+  border-radius: 999px;
 }
 
 .filter-pill {
@@ -2189,13 +2231,13 @@ body.is-transitioning {
 }
 
 .star-picker-btn {
-  background: rgba(255, 255, 255, 0.78);
-  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(71, 85, 105, 0.45);
   border-radius: 10px;
   width: 44px;
   height: 44px;
   font-size: 1.35rem;
-  color: #94a3b8;
+  color: #475569;
   cursor: pointer;
   transition: var(--transition-smooth);
 }
@@ -2309,10 +2351,15 @@ body.is-transitioning {
   flex: 1;
   padding: 11px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(186, 230, 253, 0.25);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(186, 230, 253, 0.35);
+  background: rgba(255, 255, 255, 0.10);
   color: var(--pure-white);
   font-size: 0.9rem;
+}
+
+.newsletter-form input::placeholder {
+  color: #cbd5e1;
+  opacity: 0.9;
 }
 
 .btn-newsletter {
@@ -2344,7 +2391,7 @@ body.is-transitioning {
   align-items: center;
   justify-content: space-between;
   font-size: 0.84rem;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .scroll-top-btn {
@@ -2439,5 +2486,293 @@ body.is-transitioning {
   .departures-cards-grid,
   .highlights-icons-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   12. UX PRINCIPLES POLISH: 3-STEP STEPPER, GESTALT COMMON REGION,
+       FEEDBACK MICRO-INTERACTIONS & WCAG 2.1 AA ACCESSIBILITY
+   ========================================================================== */
+
+/* 12.1 3-Step Booking Progress Stepper (Nielsen Heuristic #1: Visibility of System Status) */
+.booking-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 28px;
+  margin-bottom: 32px;
+  border-radius: 24px;
+  background: rgba(8, 22, 38, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(186, 230, 253, 0.32);
+  box-shadow: var(--frosted-shadow);
+}
+
+.stepper-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: rgba(226, 232, 240, 0.72);
+  transition: var(--transition-smooth);
+}
+
+a.stepper-item:hover {
+  color: var(--pure-white);
+  transform: translateY(-1px);
+}
+
+.stepper-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(186, 230, 253, 0.35);
+  color: #cbd5e1;
+  flex-shrink: 0;
+  transition: var(--transition-smooth);
+}
+
+.stepper-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.stepper-text strong {
+  font-size: 0.92rem;
+  color: inherit;
+}
+
+.stepper-text small {
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+.stepper-item.is-active {
+  color: var(--pure-white);
+}
+
+.stepper-item.is-active .stepper-circle {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  border-color: #e0f2fe;
+  color: var(--pure-white);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
+}
+
+.stepper-item.is-active .stepper-text small {
+  color: #bae6fd;
+}
+
+.stepper-item.is-completed {
+  color: #e0f2fe;
+}
+
+.stepper-item.is-completed .stepper-circle {
+  background: rgba(14, 165, 233, 0.24);
+  border-color: #38bdf8;
+  color: #7dd3fc;
+}
+
+.stepper-item.is-completed .stepper-text small {
+  color: #bae6fd;
+}
+
+.stepper-connector {
+  flex: 1;
+  height: 2px;
+  min-width: 24px;
+  background: rgba(186, 230, 253, 0.22);
+  border-radius: 999px;
+}
+
+.stepper-connector.is-completed {
+  background: linear-gradient(90deg, #38bdf8, #0284c7);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+/* 12.2 Session Edit Action Button (Nielsen Heuristic #3: User Control & Freedom) */
+.pending-session-banner {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.pending-banner-body {
+  flex: 1;
+  min-width: 260px;
+}
+
+.pending-banner-actions {
+  flex-shrink: 0;
+}
+
+.btn-edit-session-booking {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(186, 230, 253, 0.55);
+  color: var(--pure-white);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: var(--transition-smooth);
+}
+
+.btn-edit-session-booking:hover {
+  background: var(--pure-white);
+  color: var(--fjord-navy);
+  border-color: var(--pure-white);
+}
+
+/* 12.3 Seat Limit Feedback, Disabled Stepper State & Price Update Micro-Pulse */
+.guest-stepper-row {
+  flex-wrap: wrap;
+}
+
+.guest-step-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  background: rgba(226, 232, 240, 0.6);
+  color: #64748b;
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.guest-limit-hint {
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: #075985;
+  background: rgba(2, 132, 199, 0.10);
+  border: 1px solid rgba(3, 105, 161, 0.22);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.calc-rate-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: #7dd3fc;
+  font-weight: 500;
+}
+
+@keyframes priceHighlightPulse {
+  0% {
+    transform: scale(1);
+    color: #ffffff;
+    text-shadow: 0 0 22px rgba(125, 211, 252, 0.95);
+  }
+  50% {
+    transform: scale(1.035);
+    color: #bae6fd;
+    text-shadow: 0 0 26px rgba(56, 189, 248, 0.95);
+  }
+  100% {
+    transform: scale(1);
+    color: #7dd3fc;
+    text-shadow: none;
+  }
+}
+
+.calc-price-big.is-price-updated {
+  animation: priceHighlightPulse 0.42s ease-out;
+}
+
+/* 12.4 Gestalt Common Region Connector for Expanded Day Experience Panel */
+.day-card.is-expanded-card {
+  padding: 18px;
+  margin: -18px;
+  border-radius: 36px;
+  background: rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  box-shadow: 0 24px 60px -16px rgba(2, 132, 199, 0.28);
+}
+
+.day-experience-panel {
+  position: relative;
+}
+
+.day-experience-panel::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 22px;
+  height: 22px;
+  background: rgba(240, 249, 255, 0.92);
+  border-top: 1.5px solid rgba(125, 211, 252, 0.9);
+  border-left: 1.5px solid rgba(125, 211, 252, 0.9);
+  z-index: 3;
+}
+
+/* 12.5 Interactive Hover Star Picker & Rating Label */
+.star-picker-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.star-picker-btn.is-hover-preview {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.star-rating-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #075985;
+  background: rgba(2, 132, 199, 0.10);
+  border: 1px solid rgba(3, 105, 161, 0.25);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* 12.6 WCAG 2.1 Level AA Keyboard Focus Ring (:focus-visible) & Reduced Motion */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.day-image-interactive-box:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(11, 30, 51, 0.55);
+}
+
+@media (max-width: 768px) {
+  .booking-stepper {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px;
+  }
+  .stepper-connector {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

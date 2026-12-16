@@ -1,7 +1,7 @@
 from datetime import date
 from decimal import Decimal
 from django.core.management.base import BaseCommand
-from tours.models import TourDay, TourDateSlot, Review
+from tours.models import TourDay, TourDateSlot, Booking, Review
 
 
 class Command(BaseCommand):
@@ -210,48 +210,48 @@ class Command(BaseCommand):
 
         slots_data = [
             {
-                "start_date": date(2026, 5, 20),
-                "end_date": date(2026, 5, 27),
+                "start_date": date(2027, 5, 20),
+                "end_date": date(2027, 5, 27),
                 "season_label": "Spring Waterfalls & Blossom",
                 "price_eur": Decimal("2450.00"),
                 "max_guests": 16,
                 "booked_guests": 4,
             },
             {
-                "start_date": date(2026, 6, 10),
-                "end_date": date(2026, 6, 17),
+                "start_date": date(2027, 6, 10),
+                "end_date": date(2027, 6, 17),
                 "season_label": "Early Midnight Sun",
                 "price_eur": Decimal("2450.00"),
                 "max_guests": 16,
                 "booked_guests": 6,
             },
             {
-                "start_date": date(2026, 6, 24),
-                "end_date": date(2026, 7, 1),
+                "start_date": date(2027, 6, 24),
+                "end_date": date(2027, 7, 1),
                 "season_label": "Midsummer Solstice Peak",
                 "price_eur": Decimal("2450.00"),
                 "max_guests": 16,
                 "booked_guests": 9,
             },
             {
-                "start_date": date(2026, 7, 15),
-                "end_date": date(2026, 7, 22),
+                "start_date": date(2027, 7, 15),
+                "end_date": date(2027, 7, 22),
                 "season_label": "High Summer Fjords & Arctic Glow",
                 "price_eur": Decimal("2450.00"),
                 "max_guests": 16,
                 "booked_guests": 5,
             },
             {
-                "start_date": date(2026, 8, 5),
-                "end_date": date(2026, 8, 12),
+                "start_date": date(2027, 8, 5),
+                "end_date": date(2027, 8, 12),
                 "season_label": "Emerald Fjords & Golden Twilight",
                 "price_eur": Decimal("2450.00"),
                 "max_guests": 16,
                 "booked_guests": 3,
             },
             {
-                "start_date": date(2026, 8, 19),
-                "end_date": date(2026, 8, 26),
+                "start_date": date(2027, 8, 19),
+                "end_date": date(2027, 8, 26),
                 "season_label": "Late Summer Serenity",
                 "price_eur": Decimal("2450.00"),
                 "max_guests": 16,
@@ -259,12 +259,30 @@ class Command(BaseCommand):
             },
         ]
 
+        created_2027_slots = []
         for slot_item in slots_data:
-            TourDateSlot.objects.update_or_create(
+            slot_obj, _ = TourDateSlot.objects.update_or_create(
                 start_date=slot_item["start_date"],
                 end_date=slot_item["end_date"],
                 defaults=slot_item,
             )
+            created_2027_slots.append(slot_obj)
+
+        # Migrate any existing bookings from legacy 2026 slots to matching 2027 slots and clean up 2026 slots
+        legacy_slots = TourDateSlot.objects.filter(start_date__year=2026)
+        if legacy_slots.exists() and created_2027_slots:
+            for old_slot in legacy_slots:
+                replacement = next(
+                    (
+                        s
+                        for s in created_2027_slots
+                        if s.start_date.month == old_slot.start_date.month
+                        and s.start_date.day == old_slot.start_date.day
+                    ),
+                    created_2027_slots[0],
+                )
+                Booking.objects.filter(date_slot=old_slot).update(date_slot=replacement)
+            legacy_slots.delete()
 
         reviews_data = [
             {

@@ -5,7 +5,7 @@
 <!-- SUBPAGE HERO BANNER -->
 <section class="subpage-hero">
   <div class="container reveal-on-scroll is-visible">
-    <span class="season-pill">✦ May – August 2026 Departures</span>
+    <span class="season-pill">✦ May – August 2027 Departures</span>
     <h1>Reserve Your 7-Day Norway Odyssey</h1>
     <p>
       Select your preferred departure dates, number of travelers, and currency below. Your price updates live via European Central Bank exchange rates.
@@ -21,6 +21,33 @@
 <!-- RESERVATION FORM + LIVE JQUERY PRICE CALCULATOR -->
 <section class="subpage-section">
   <div class="container">
+    <!-- 3-STEP UX BOOKING PROGRESS STEPPER (Nielsen Heuristic #1: Visibility of System Status) -->
+    <nav class="booking-stepper reveal-on-scroll is-visible" aria-label="Booking Progress">
+      <div class="stepper-item is-active" aria-current="step">
+        <span class="stepper-circle">1</span>
+        <div class="stepper-text">
+          <strong>Configure Trip</strong>
+          <small>Dates, Guests &amp; Currency</small>
+        </div>
+      </div>
+      <div class="stepper-connector" aria-hidden="true"></div>
+      <div class="stepper-item {% if user.is_authenticated %}is-completed{% endif %}">
+        <span class="stepper-circle">{% if user.is_authenticated %}✓{% else %}2{% endif %}</span>
+        <div class="stepper-text">
+          <strong>Traveler Account</strong>
+          <small>{% if user.is_authenticated %}Signed in as {{ user.first_name|default:user.username }}{% else %}Quick Sign In or Register{% endif %}</small>
+        </div>
+      </div>
+      <div class="stepper-connector" aria-hidden="true"></div>
+      <div class="stepper-item">
+        <span class="stepper-circle">3</span>
+        <div class="stepper-text">
+          <strong>Confirmed &amp; PDF</strong>
+          <small>Instant Official Voucher</small>
+        </div>
+      </div>
+    </nav>
+
     {% if form.errors %}
       <div class="form-alert-error reveal-on-scroll is-visible" role="alert">
         <strong>Please check your reservation details:</strong>
@@ -48,11 +75,14 @@
 
           <!-- 1. Departure Date Slot Selection -->
           <div class="form-group">
-            <label for="id_date_slot">1. Choose Your 7-Day Departure Window (May – August 2026)</label>
+            <label for="id_date_slot">1. Choose Your 7-Day Departure Window (May – August 2027)</label>
             <select name="date_slot" id="id_date_slot" class="form-control" required>
               {% for slot in date_slots %}
                 <option
                   value="{{ slot.pk }}"
+                  data-date-range="{{ slot.date_range_display }}"
+                  data-season="{{ slot.season_label }}"
+                  data-available-seats="{{ slot.available_seats }}"
                   {% if form.date_slot.value|stringformat:"s" == slot.pk|stringformat:"s" %}selected{% endif %}
                 >
                   {{ slot.date_range_display }} — {{ slot.season_label }} (€{{ slot.price_eur }} • {{ slot.available_seats }} seats left)
@@ -65,7 +95,7 @@
           <div class="form-group">
             <label for="id_guests_count">2. Number of Travelers (Standard Rate: €2,450 / person)</label>
             <div class="guest-stepper-row">
-              <button type="button" class="guest-step-btn" data-step="-1" aria-label="Decrease guests">−</button>
+              <button type="button" class="guest-step-btn" id="guestMinusBtn" data-step="-1" aria-label="Decrease guests">−</button>
               <input
                 type="number"
                 name="guests_count"
@@ -76,7 +106,8 @@
                 value="{{ form.guests_count.value|default:2 }}"
                 required
               >
-              <button type="button" class="guest-step-btn" data-step="1" aria-label="Increase guests">+</button>
+              <button type="button" class="guest-step-btn" id="guestPlusBtn" data-step="1" aria-label="Increase guests">+</button>
+              <span class="guest-limit-hint" id="guestLimitHint" aria-live="polite">Up to 12 seats available</span>
             </div>
           </div>
 
@@ -183,7 +214,11 @@
         <div class="calc-meta-list">
           <div class="calc-meta-item">
             <span>Selected Departure:</span>
-            <strong id="calcSelectedDates">20.05.2026 – 27.05.2026</strong>
+            <strong id="calcSelectedDates">20.05.2027 – 27.05.2027</strong>
+          </div>
+          <div class="calc-meta-item">
+            <span>Season &amp; Availability:</span>
+            <strong id="calcSelectedAvailability">Spring Waterfalls • 12 seats left</strong>
           </div>
           <div class="calc-meta-item">
             <span>Travelers:</span>
@@ -195,10 +230,11 @@
           </div>
         </div>
 
-        <div class="calc-total-box">
+        <div class="calc-total-box" aria-live="polite">
           <span class="calc-total-label">Total All-Inclusive Price</span>
           <div class="calc-price-big" id="calcTotalPrice">€4,900.00 EUR</div>
           <span class="calc-eur-sub" id="calcBaseEurNote">Base EUR total: €4,900.00</span>
+          <span class="calc-rate-note" id="calcExchangeRateNote">Direct EUR pricing • No conversion fee</span>
         </div>
 
         <div class="calc-inclusions">
